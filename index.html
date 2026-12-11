@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고교 물리 탐구실</title>
+<meta name="claude:search" content="고등학교 물리학 전 범위(힘과 운동, 에너지와 열, 전자기, 빛과 파동, 현대 물리) 183개 주제를 혼자서 공부하는 학습 사이트입니다. 처음 화면에서 주제를 검색하거나 처음부터 시작하며, 각 주제는 핵심 개념과 수식, 시뮬레이션, 단계별 예제, 자동 채점 문제, 서술형과 AI 검토 요청문으로 이루어지고 소단원별 문제 세트가 있습니다. 진한 파랑 띠의 메뉴, 밝은 모눈 첫 화면, 연한 파랑 바탕 위 흰 카드로 이루어진 온라인 교과서이자 가상 실험실입니다.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE  차분하고 정확한 교과서 + 실험 노트. 설명은 짧게, 수식과 그림이 말하게.
+   IDEA   기록 타이머 종이테이프와 모눈 실험 노트: 점 간격으로 운동을 읽는다.
+   PICTURE 첫 화면: 점점 벌어지는 타점이 찍힌 테이프와 그 아래 v-t 직선.
+   COLOUR 흰 모눈 종이 + 코발트 잉크(주) + 주홍 타점(강조); 밤에는 먹색 종이에 같은 잉크.
+   TYPE   IBM Plex Sans KR 700/400, 수식은 KaTeX. LAYOUT 상단 메뉴, 본문 최대 1100px, 600px 이하 한 줄로 쌓기. */
+:root{color-scheme:light dark;--bg:light-dark(#e6ecf9,#0e1220);--paper:light-dark(#ffffff,#1a2030);--ink:light-dark(#141a2b,#e9ecf4);--mute:light-dark(#4f586b,#a6aec0);--line:light-dark(#cfd8ea,#2c3448);--grid:light-dark(#dfe6f5,#1b2232);--deep:light-dark(#1d3fae,#16285e);--shadow:0 1px 2px rgba(20,35,80,.06),0 6px 18px rgba(20,35,80,.08);--blue:light-dark(#1f4fd1,#7ea2ff);--blue2:light-dark(#e8eefc,#1b2540);--red:light-dark(#e5482d,#ff7a5e);--ok:light-dark(#127a4a,#5fd39a);--bad:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .5em}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.8vw,30px)}h3{font-size:19px}
+a{color:var(--blue)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 대비 강화: 진한 파랑 띠(메뉴·대문) + 흰 카드 */
+.top{background:var(--deep)!important;border-bottom:0!important;box-shadow:0 2px 10px rgba(10,25,70,.25)}
+.top .brand{color:#fff}.top .brand i b{background:#ffb199}
+.nav a{color:rgba(255,255,255,.82)!important}.nav a:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.nav a.on{background:#fff!important;color:var(--deep)!important;font-weight:700}
+.hero{background-color:var(--paper)!important;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(180deg,light-dark(#ffffff,#1a2030),light-dark(#f3f6fd,#151b2a))!important;background-size:22px 22px,22px 22px,100% 100%!important;border-bottom:1px solid var(--line)!important}
+.hero p{color:var(--mute)}.hero h1{color:var(--ink)}
+.hero .srch{border:2px solid light-dark(#b9c6e4,#3a4560)!important;box-shadow:0 10px 30px rgba(29,63,174,.14);min-height:60px;font-size:18px;color:var(--ink)}
+.hero .srch:focus{border-color:var(--blue)!important;box-shadow:0 0 0 4px rgba(31,79,209,.15),0 10px 30px rgba(29,63,174,.14)}
+.hero .btn.pri{background:#f0643f;border-color:#f0643f;color:#fff!important;font-weight:700}.hero .btn.pri:hover{background:#e2532d}
+.unit,.blk,.labs a,.step2,.side{box-shadow:var(--shadow)}
+.unit,.blk,.labs a,.step2{border-color:var(--line)}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}
+.srch{background:var(--paper)!important;border:2px solid var(--line)!important}.srch:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 4px rgba(31,79,209,.18)}
+.chip{box-shadow:0 1px 2px rgba(20,35,80,.06)}
+.opt{background:var(--paper)!important}.opt:hover{border-color:var(--blue)}
+textarea{background:var(--paper)!important}
+.view h1,.view h2{color:var(--ink)}
+footer{background:var(--paper)}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{display:inline-flex;gap:3px}.brand i b{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{text-decoration:none;color:var(--mute);padding:9px 12px;border-radius:8px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.nav a.on,.nav a:hover{color:var(--blue);background:var(--blue2)}
+@media(max-width:700px){.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}.nav a{flex:none}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#home"><i><b></b><b></b><b></b></i>고교 물리 탐구실</a>
+ <nav class="nav" id="nav">
+  <a href="#home" data-v="home">처음 화면</a><a href="#units" data-v="units">학습하기</a><a href="#lab" data-v="lab">실험실</a><a href="#records" data-v="records">나의 기록</a><a href="#guide" data-v="guide">이용 안내</a>
+ </nav>
+</div></header>
+
+<style>
+.hero{background:var(--paper);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-block:clamp(28px,5vw,60px)}
+.hero p{color:var(--mute);max-width:46ch;margin:0 0 18px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font-size:26px;color:var(--ink)}
+.tape{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}.chip:hover{border-color:var(--blue);color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:14px}.step2{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}.step2>b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}.step2 h3{margin:0 0 4px}
+</style>
+<main id="app"></main>
+
+<style>
+.view{padding-block:clamp(24px,4vw,48px)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.unit{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.unit h3{display:flex;gap:10px;align-items:baseline}.unit h3 span{color:var(--blue);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--blue)}
+.tl{list-style:none;margin:0;padding:0;font-size:15px}
+.tl li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.tl a,.tl em{flex:1;font-style:normal;text-decoration:none;color:var(--ink)}.tl em{color:var(--mute)}
+.tl .n{width:2.2em;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.tl .p{color:var(--mute);font-size:13px;white-space:nowrap}
+.tl .chk{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}.tl .chk.on{background:var(--ok);border-color:var(--ok)}
+.tl .sec{font-size:13px;color:var(--blue);padding-top:12px;border-top:0}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--blue2);color:var(--blue);white-space:nowrap}
+.tag.soon{background:var(--line);color:var(--mute)}
+details.more summary{cursor:pointer;color:var(--blue);font-size:14px;padding:6px 0}
+</style>
+
+<style>
+.topic{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+.side a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--mute)}.side a.on{background:var(--blue2);color:var(--blue);font-weight:500}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:6px}
+.blk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin:18px 0}
+.blk>h3{display:flex;gap:10px;align-items:center}.blk>h3 small{font-weight:400;color:var(--mute);font-size:14px}
+.blk ul{padding-left:1.2em}.blk li{margin:.3em 0}
+.eqs{display:grid;gap:8px;margin-top:10px}.eqs div{background:var(--blue2);border-radius:10px;padding:8px 14px;overflow-x:auto}
+.mis{border-left:4px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+.step{border-top:1px dashed var(--line);padding:10px 0}.step[hidden]{display:none}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{border-color:var(--blue)}
+.q{border-top:1px dashed var(--line);padding:14px 0}.q:first-of-type{border-top:0}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.why{font-size:15px;color:var(--mute);margin-top:8px}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.note{font-size:14px;color:var(--mute)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+@media(max-width:860px){.topic{grid-template-columns:1fr}.side{display:none}}
+</style>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;margin-top:8px}
+.fig{position:relative;min-height:320px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl label{display:block;font-size:14px;margin:10px 0 2px;color:var(--mute)}.ctl label b{color:var(--ink);float:right;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.ctl select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+.read{margin-top:12px;background:var(--blue2);border-radius:10px;padding:10px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0 26px}
+.labs a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;text-decoration:none;color:var(--ink)}
+.labs a.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue2)}.labs a small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:700px){.sim{grid-template-columns:1fr}}
+</style>
+
+<style>
+.srch{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:17px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}td.r{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mute)}
+</style>
+<footer><div class="wrap">고교 물리 탐구실 · 5단원 183개 주제 · 시뮬레이션 24종 · 단원별 문제 세트. 학습 기록은 이 브라우저에만 저장됩니다.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>window.HS_T={};window.HS_P={};</script>
+<!--DATA--><script src="data/u1a.js"></script><script src="data/u1b.js"></script><script src="data/u1p.js"></script><script src="data/u2a.js"></script><script src="data/u2c.js"></script><script src="data/u2p.js"></script><script src="data/u3a.js"></script><script src="data/u3b.js"></script><script src="data/u3p.js"></script><script src="data/u4a.js"></script><script src="data/u4b.js"></script><script src="data/u4p.js"></script><script src="data/u5a.js"></script><script src="data/u5p.js"></script><!--/DATA-->
+<script>
+{
+const R=String.raw;
+/* ---------- 목차 ---------- */
+const UNITS=[
+ {id:'u1',no:'Ⅰ',name:'힘과 운동',secs:[
+  {t:'운동의 기술',ck:'질문 21 · 기본문제 23 · 고급문제 26',items:[[1,'길이, 시간, 질량',10],[2,'벡터와 스칼라',11],[3,'벡터의 합',12],[4,'운동',13],[5,'속도',14],[6,'상대 속도',15],[7,'등속도 운동',16],[8,'가속도',17],[9,'등가속도 운동 1',18],[10,'등가속도 운동 2',19],[11,'기록 타이머에 의한 물체의 운동 분석',20]]},
+  {t:'뉴턴 운동 법칙',ck:'질문 33 · 기본문제 35 · 고급문제 37',items:[[12,'관성의 법칙',28],[13,'물체의 평형',29],[14,'힘과 가속도의 법칙',30],[15,'관성 기준계',31],[16,'작용과 반작용의 법칙',32]]},
+  {t:'여러 가지 힘과 운동',ck:'질문 46 · 기본문제 48 · 고급문제 52',items:[[17,'자연계의 기본적인 힘',39],[18,'마찰력',40],[19,'중력장 내의 운동 1',41],[20,'중력장 내의 운동 2',42],[21,'중력장 내의 운동 3',43],[22,'중력장 내의 운동 4',44],[23,'공기 저항',45]]},
+  {t:'원운동, 단진동, 만유인력',ck:'질문 68 · 기본문제 72 · 고급문제 75',items:[[24,'등속(력) 원운동',54],[25,'구심 가속도, 구심력',55],[26,'원운동과 단진동',56],[27,'후크의 법칙',57],[28,'단진동의 예 1',58],[29,'단진동의 예 2',59],[30,'원뿔 진자',60],[31,'관성력',61],[32,'케플러의 법칙',62],[33,'만유 인력의 법칙',63],[34,'중력 1',64],[35,'중력 2',65],[36,'인공 위성 1',66],[37,'인공 위성 2',67]]},
+  {t:'운동량',ck:'질문 81 · 기본문제 82 · 고급문제 84 · 단원종합 85',items:[[38,'운동량',77],[39,'운동량과 충격량의 관계',78],[40,'운동량의 보존',79],[41,'충돌과 반발 계수',80]]}]},
+ {id:'u2',no:'Ⅱ',name:'에너지와 열',secs:[
+  {t:'일과 에너지',ck:'질문 96 · 기본문제 98 · 고급문제 101',items:[[1,'일',90],[2,'일률',91],[3,'일과 에너지',92],[4,'중력에 의한 위치 에너지',93],[5,'탄성력에 의한 위치 에너지',94],[6,'만유 인력에 의한 위치 에너지',95]]},
+  {t:'역학적 에너지 보존과 열',ck:'질문 113 · 기본문제 114 · 고급문제 116',items:[[7,'중력장 내의 운동과 역학적 에너지의 보존',104],[8,'단진동과 역학적 에너지의 보존',105],[9,'만유 인력에 의한 역학적 에너지의 보존',106],[10,'인공 위성 3',107],[11,'에너지의 전환과 보존',108],[12,'온도',110],[13,'열소설',111],[14,'일과 열',112]]},
+  {t:'열과 기체 분자 운동',ck:'질문 135 · 기본문제 136 · 고급문제 139',items:[[15,'열량과 비열',118],[16,'물질의 상태',119],[17,'상태의 변화',120],[18,'브라운 운동',121],[19,'열팽창',122],[20,'열의 이동 1',123],[21,'열의 이동 2',124],[22,'열의 이동 3',125],[23,'열의 이동 4',126],[24,'기체의 압력',127],[25,'보일-샤를의 법칙',128],[26,'이상 기체의 상태 방정식',129],[27,'돌턴의 부분압의 법칙',130],[28,'기체 분자의 운동과 압력',131],[29,'기체 분자의 운동과 온도',132],[30,'기체 분자들의 속도 분포',133],[31,'에너지 등분배의 법칙',134]]},
+  {t:'열역학',ck:'질문 152 · 기본문제 153 · 고급문제 156 · 단원종합 158',items:[[32,'기체의 팽창과 일',141],[33,'내부 에너지',142],[34,'열역학 제1법칙',143],[35,'기체의 변화 1',144],[36,'기체의 변화 2',145],[37,'기체의 변화 3',146],[38,'기체의 변화 4',147],[39,'열기관',148],[40,'카르노 기관',149],[41,'열역학 제2법칙',150],[42,'영구 기관',151]]}]},
+ {id:'u3',no:'Ⅲ',name:'전자기',secs:[
+  {t:'전기장과 축전기',ck:'질문 178 · 기본문제 180 · 고급문제 185',items:[[1,'정전기',162],[2,'검전기',163],[3,'쿨롱의 법칙',164],[4,'전기력선',165],[5,'전기장의 세기',166],[6,'전위',167],[7,'등전위면',168],[8,'전위차',169],[9,'전기장과 중력장',170],[10,'균일한 전기장 속의 전하의 운동',171],[11,'대전체의 모양과 전기장',172],[12,'축전기의 원리',173],[13,'평행판 축전기',174],[14,'축전기의 연결',175],[15,'충전된 축전기에 저장된 에너지',176],[16,'축전기의 충전과 방전',177]]},
+  {t:'전류와 회로',ck:'질문 195 · 기본문제 197 · 고급문제 201',items:[[17,'전류와 전하',187],[18,'전압과 저항',188],[19,'저항의 연결',189],[20,'저항',190],[21,'기전력',191],[22,'키르히호프 법칙',192],[23,'소비 전력과 열',193],[24,'휘트스톤 브리지',194]]},
+  {t:'전류와 자기장',ck:'질문 211 · 기본문제 213 · 고급문제 216',items:[[25,'자석에 의한 자기장',203],[26,'전류에 의한 자기장',204],[27,'자기장 속의 전류가 받는 힘',205],[28,'자속 밀도',206],[29,'자속 밀도의 계산',207],[30,'자기장 속에서 전하가 받는 힘',208],[31,'균일한 자기장 속의 대전 입자의 운동',209],[32,'전류와 전류 사이에 작용하는 자기력',210]]},
+  {t:'전자기 유도와 교류',ck:'질문 233 · 기본문제 235 · 고급문제 239 · 단원종합 241',items:[[33,'전자기 유도',217],[34,'자속과 패러데이 법칙',218],[35,'유도 기전력 구하기',219],[36,'회전하는 코일(교류 발전)',220],[37,'변압기',221],[38,'송전과 손실 전력',222],[39,'자체 유도',223],[40,'상호 유도',224],[41,'교류',225],[42,'교류 회로에서 축전기의 역할',226],[43,'교류 회로에서 코일의 역할',227],[44,'직렬 연결 회로',228],[45,'RCL 회로와 공진 주파수',229],[46,'교류 회로의 소비 전력',230],[47,'전기 진동',231],[48,'전자기파',232]]}]},
+ {id:'u4',no:'Ⅳ',name:'빛과 파동',secs:[
+  {t:'기하 광학',ck:'질문 261 · 기본문제 263 · 고급문제 265',items:[[1,'빛의 전파',246],[2,'빛의 속도',247],[3,'빛의 반사와 산란',248],[4,'평면 거울',249],[5,'오목 거울',250],[6,'볼록 거울',251],[7,'굴절의 법칙',252],[8,'떠보이기',253],[9,'전반사',254],[10,'볼록 렌즈',255],[11,'오목 렌즈',256],[12,'빛의 분산',257],[13,'눈과 사진기',258],[14,'돋보기와 현미경',259],[15,'망원경',260]]},
+  {t:'파동의 성질',ck:'질문 274 · 기본문제 275 · 고급문제 277',items:[[16,'파동의 발생',267],[17,'파동의 종류와 전파',268],[18,'파동을 나타내는 식',269],[19,'파동의 반사',270],[20,'파동의 굴절',271],[21,'파동의 회절',272],[22,'빛의 회절',273]]},
+  {t:'중첩과 간섭',ck:'질문 289 · 기본문제 290 · 고급문제 292 · 단원종합 294',items:[[23,'파동의 중첩',279],[24,'현악기',280],[25,'관악기',281],[26,'도플러 효과',282],[27,'파동의 간섭',283],[28,'단일 슬릿',284],[29,'이중 슬릿',285],[30,'얇은 막에 의한 간섭',286],[31,'뉴턴 링',287],[32,'편광',288]]}]},
+ {id:'u5',no:'Ⅴ',name:'현대 물리',secs:[
+  {t:'빛과 물질의 이중성, 원자',ck:'질문 311 · 기본문제 312 · 고급문제 314',items:[[1,'광전 효과',298],[2,'콤프턴 효과',300],[3,'물질의 이중성',301],[4,'X선',302],[5,'질량 분석기',303],[6,'전자의 e/m 측정',304],[7,'기본 전하량의 측정',305],[8,'원자핵의 발견',307],[9,'보어의 원자 모형',308],[10,'수소 원자의 스펙트럼과 에너지',309]]},
+  {t:'원자핵',ck:'질문 326 · 기본문제 327 · 고급문제 329 · 단원종합 331',items:[[11,'원자핵의 구성 입자',316],[12,'반감기',317],[13,'방사성 원소의 붕괴',318],[14,'핵에너지',319],[15,'결합 에너지',320],[16,'방사능',321],[17,'원자핵의 인공 변환',322],[18,'핵분열',323],[19,'핵융합',324],[20,'기본 입자',325]]}]}
+];
+const tid=(u,n)=>u+'-t'+String(n).padStart(2,'0');
+
+/* ---------- 주제 콘텐츠 (새로 집필) ---------- */
+const T=window.HS_T,PS=window.HS_P;
+/* ---------- 상태 저장 ---------- */
+const KEY='hsphys.v1';let S={done:{},quiz:{},essay:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ALL=[];UNITS.forEach(u=>u.secs.forEach(s=>s.items.forEach(([n,t,p,g],i)=>{const id=n?tid(u.id,n):u.id+'-x'+ALL.length;ALL.push({id,u,n,t,p,g,sec:s.t,si:u.secs.indexOf(s)+1,ready:!!T[id]})})));
+const READY=ALL.filter(x=>x.ready);
+const app=document.getElementById('app');
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+
+/* ---------- 대문 ---------- */
+const nextTopic=()=>READY.find(x=>!S.done[x.id])||READY[0];
+const hitsFor=q=>{const w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];return ALL.filter(x=>{const hay=(x.t+' '+x.sec+' '+x.u.name+' '+(T[x.id]?.kw||'')).toLowerCase();return w.every(z=>hay.includes(z))})};
+const hitList=hs=>hs.length?`<ul class="tl">${hs.slice(0,30).map(x=>`<li><span class="n">${x.u.no}</span><a href="#${x.id}">${esc(x.t)}</a><span class="p">${esc(x.sec)}</span></li>`).join('')}</ul>${hs.length>30?`<p class="note">상위 30개만 보입니다. 검색어를 더 구체적으로 써 보세요.</p>`:''}`:'<p class="note">찾는 주제가 없습니다. 다른 낱말(예: 속도, 전류, 빛, 원자)로 찾아보세요.</p>';
+function home(focus){
+ const started=Object.values(S.done).some(Boolean),nx=nextTopic();
+ const chips=['등가속도 운동','뉴턴','원운동','역학적 에너지','열역학','전기장','전자기 유도','렌즈','간섭','광전 효과','반감기'];
+ app.innerHTML=`<section class="hero"><div class="wrap">
+  <div><h1>고교 물리 탐구실</h1><p>고등학교 물리 183개 주제를 <b>개념 → 시뮬레이션 → 예제 → 문제</b> 순서로 혼자서 공부합니다. 궁금한 주제를 검색하거나, 처음부터 차례대로 시작하세요.</p>
+  <label for="hq" class="note" style="display:block;margin-bottom:6px">무엇을 공부할까요?</label>
+  <input class="srch" id="hq" type="search" placeholder="예: 상대 속도, 축전기, 광전 효과" aria-label="학습 주제 검색" autocomplete="off">
+  <div class="chips">${chips.map(c=>`<button class="chip" data-q="${c}">${c}</button>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><a class="btn pri" href="#${started?nx.id:READY[0].id}" style="text-decoration:none">${started?`이어서 하기: ${nx.u.no}-${nx.n}. ${nx.t}`:'처음부터 시작하기'}</a><a class="btn" href="#units" style="text-decoration:none;color:var(--ink)">전체 주제 보기</a></div></div>
+  <svg class="tape" viewBox="0 0 560 300" role="img" aria-label="점 간격이 점점 넓어지는 기록 타이머 테이프와 그 아래의 속도-시간 그래프">
+   <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe9d8"/></linearGradient></defs>
+   <g transform="rotate(-4 280 70)"><rect x="10" y="44" width="540" height="56" rx="3" fill="url(#tg)" stroke="#d8cfb6"/>
+   <rect x="10" y="96" width="540" height="6" fill="#000" opacity=".06"/>
+   ${(()=>{let x=24,d=4,o='';for(let i=0;i<20&&x<540;i++){o+=`<circle cx="${x.toFixed(1)}" cy="72" r="4" fill="var(--red)"/>`;x+=d;d+=1.65}return o})()}
+   ${[0,6,12,18].map(k=>{let x=24,d=4;for(let i=0;i<k;i++){x+=d;d+=1.65}return x<540?`<line x1="${x}" x2="${x}" y1="50" y2="94" stroke="var(--blue)" stroke-dasharray="3 3"/>`:''}).join('')}</g>
+   <g transform="translate(60 140)"><line x1="0" y1="140" x2="460" y2="140" stroke="var(--mute)"/><line x1="0" y1="0" x2="0" y2="140" stroke="var(--mute)"/>
+   ${[0,1,2,3].map(i=>`<rect x="${20+i*110}" y="${120-i*32-18}" width="90" height="${20+i*32}" fill="var(--blue2)" stroke="var(--blue)"/>`).join('')}
+   <line x1="10" y1="132" x2="450" y2="6" stroke="var(--red)" stroke-width="3"/>
+   <text x="8" y="14" font-size="14" fill="var(--mute)">v</text><text x="446" y="160" font-size="14" fill="var(--mute)">t</text></g>
+  </svg></div></section>
+ <section class="view" id="hres" hidden><div class="wrap"><h2>검색 결과</h2><div id="hout"></div></div></section>
+ <section class="view" id="hmain"><div class="wrap">
+  <h2>다섯 개 단원</h2><p class="note">앞 단원의 개념이 뒤 단원에 쓰이므로 Ⅰ단원부터 차례로 공부하는 것을 권합니다.</p>
+  <div class="units">${UNITS.map(u=>{const its=ALL.filter(x=>x.u===u),d=its.filter(x=>S.done[x.id]),f=its.find(x=>!S.done[x.id])||its[0];
+   return `<article class="unit"><h3><span>${u.no}</span>${u.name}</h3><div class="note">${its.length}개 주제 · 완료 ${d.length}</div><div class="bar"><i style="width:${d.length/its.length*100}%"></i></div>
+   <p class="note" style="margin:0 0 12px">${u.secs.map(s=>s.t).join(' · ')}</p>
+   <div class="row"><a class="btn pri" style="text-decoration:none" href="#${f.id}">${d.length?'이어서':'시작'}</a><a class="btn" style="text-decoration:none;color:var(--ink)" href="#units-${u.id}">주제 목록</a></div></article>`}).join('')}</div>
+  <h2 style="margin-top:40px">이렇게 공부해요</h2>
+  <div class="steps">${[['1','개념 읽기','핵심 개념과 수식, 자주 하는 오해를 확인합니다.'],['2','직접 실험','시뮬레이션에서 값을 바꾸며 결과를 예측하고 확인합니다.'],['3','예제 따라 풀기','풀이를 한 단계씩 열어 보며 스스로 다음 단계를 떠올립니다.'],['4','문제로 확인','바로 채점되는 문제와 서술형, 소단원 문제 세트로 마무리합니다.']].map(([n,t,d])=>`<div class="step2"><b>${n}</b><h3>${t}</h3><p class="note">${d}</p></div>`).join('')}</div>
+  <h2 style="margin-top:40px">실험실</h2><p class="note">개념을 손으로 만져 보는 시뮬레이션 24종입니다.</p>
+  <div class="chips">${Object.entries(SIMS).map(([k,v])=>`<a class="chip" href="#lab-${k}">${v.name}</a>`).join('')}</div>
+ </div></section>`;
+ const inp=app.querySelector('#hq'),res=app.querySelector('#hres'),out=app.querySelector('#hout'),main=app.querySelector('#hmain');
+ const run=()=>{const q=inp.value;const on=!!q.trim();res.hidden=!on;main.hidden=on;if(on)out.innerHTML=`<p class="note">‘${esc(q.trim())}’ 관련 주제 ${hitsFor(q).length}개</p>`+hitList(hitsFor(q))};
+ inp.oninput=run;app.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>{inp.value=c.dataset.q;run();inp.focus()});
+ if(focus)inp.focus();
+}
+
+/* ---------- 전체 주제 ---------- */
+function units(open){
+ app.innerHTML=`<section class="view"><div class="wrap"><h1>학습하기</h1><p class="note">단원을 펼쳐 주제를 고르세요. 소단원 이름 옆 ‘문제 세트’에서 그 소단원을 묶은 기본·고급 문제를 풀 수 있습니다.</p>
+ <input class="srch" id="uq" type="search" placeholder="주제 검색" aria-label="주제 검색" style="margin:6px 0 4px"><div id="uout"></div>
+ <div class="units" id="ulist">${UNITS.map(u=>{const its=ALL.filter(x=>x.u===u),d=its.filter(x=>S.done[x.id]);
+  return `<article class="unit" id="card-${u.id}"><h3><span>${u.no}</span>${u.name}</h3><div class="note">${its.length}개 주제 · 완료 ${d.length}</div><div class="bar"><i style="width:${d.length/its.length*100}%"></i></div>
+  <details class="more" ${u.id===(open||'u1')?'open':''}><summary>주제 목록</summary><ul class="tl">${u.secs.map((s,si)=>`<li class="sec">${s.t}${PS[u.id+'-s'+(si+1)]?` · <a href="#${u.id}-s${si+1}" style="flex:none">문제 세트</a>`:''}</li>`+ALL.filter(x=>x.u===u&&x.sec===s.t).map(x=>`<li><span class="n">${x.n}</span><a href="#${x.id}">${x.t}</a><span class="chk ${S.done[x.id]?'on':''}" title="${S.done[x.id]?'완료':'미완료'}"></span></li>`).join('')).join('')}</ul></details>${PS[u.id+'-final']?`<div class="row"><a class="btn" style="text-decoration:none;color:var(--ink)" href="#${u.id}-final">단원 종합 문제</a></div>`:''}</article>`}).join('')}</div></div></section>`;
+ const inp=app.querySelector('#uq'),out=app.querySelector('#uout'),list=app.querySelector('#ulist');
+ inp.oninput=()=>{const q=inp.value.trim();list.hidden=!!q;out.innerHTML=q?hitList(hitsFor(q)):''};
+ if(open){const c=app.querySelector('#card-'+open);if(c)setTimeout(()=>c.scrollIntoView({block:'start'}),0)}
+}
+
+/* ---------- 주제 페이지 ---------- */
+function topic(id){
+ const x=ALL.find(a=>a.id===id),c=T[id];if(!x||!c){home();return}
+ const i=READY.indexOf(x),prev=READY[i-1],next=READY[i+1];
+ const q=S.quiz[id]||{};
+ app.innerHTML=`<section class="view"><div class="wrap topic">
+ <nav class="side" aria-label="이 단원의 주제"><div class="note" style="padding:0 10px 6px">${x.u.no}. ${x.u.name}</div>${READY.filter(r=>r.u===x.u).map(r=>`<a href="#${r.id}" class="${r.id===id?'on':''}">${r.n}. ${r.t}</a>`).join('')}</nav>
+ <article>
+  <div class="crumb"><a href="#units-${x.u.id}">${x.u.no}. ${x.u.name}</a> › ${x.sec}</div>
+  <h1>${x.n}. ${x.t}</h1>
+  <div class="blk"><h3>핵심 개념</h3>${c.sum}<div class="eqs">${c.eq.map(e=>`<div>$$${e}$$</div>`).join('')}</div><div class="mis">${c.mis}</div></div>
+  ${c.sim?`<div class="blk"><h3>시뮬레이션 <small>${SIMS[c.sim].name}</small></h3><p class="note">${SIMS[c.sim].hint}</p><div id="simhost"></div></div>`:''}
+  <div class="blk"><h3>예제</h3><p>${c.ex.q}</p>${c.ex.st.map((s,k)=>`<div class="step" ${k?'hidden':''} data-k="${k}"><b>풀이 ${k+1}</b> ${s}</div>`).join('')}
+   <div class="row"><button class="btn" id="nextStep">풀이 한 단계 더 보기</button><button class="btn" id="allStep">전체 풀이</button></div></div>
+  <div class="blk"><h3>개념 확인 <small>골라서 바로 채점</small></h3>${c.quiz.map((z,k)=>`<div class="q" data-k="${k}"><div><b>${k+1}.</b> ${z.q}</div><div class="opts">${z.o.map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④⑤'[j]} ${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('')}</div>
+  <div class="blk"><h3>서술형 <small>스스로 쓰고 AI에게 검토 요청</small></h3><p>${c.es.q}</p>
+   <textarea id="essay" placeholder="여기에 답을 써 보세요. 이 브라우저에 자동 저장됩니다.">${esc(S.essay[id]||'')}</textarea>
+   <details class="more"><summary>채점 기준 보기</summary><ul>${c.es.ru.map(r=>`<li>${r}</li>`).join('')}</ul></details>
+   <div class="row"><button class="btn pri" id="copyAI">AI 검토 요청문 복사</button><span class="note" id="copyMsg">복사한 뒤 Claude 등 AI 대화창에 붙여 넣으세요.</span></div></div>
+  <div class="row"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="doneBox" ${S.done[id]?'checked':''} style="width:22px;height:22px;accent-color:var(--ok)"> 이 주제를 학습 완료로 표시</label></div>
+  ${PS[x.u.id+'-s'+x.si]?`<div class="blk"><h3>이 소단원 문제 세트</h3><p class="note">${x.sec} 전체를 묶은 기본·고급 문제입니다.</p><a class="btn pri" style="text-decoration:none" href="#${x.u.id}-s${x.si}">문제 풀러 가기</a></div>`:''}
+  <div class="pager">${prev?`<a class="btn" style="text-decoration:none;color:var(--ink)" href="#${prev.id}">← ${prev.n}. ${prev.t}</a>`:'<span></span>'}${next?`<a class="btn pri" style="text-decoration:none" href="#${next.id}">${next.n}. ${next.t} →</a>`:`<a class="btn" style="text-decoration:none;color:var(--ink)" href="#units">전체 주제로</a>`}</div>
+ </article></div></section>`;
+ math(app);
+ const steps=[...app.querySelectorAll('.step')];
+ app.querySelector('#nextStep').onclick=()=>{const h=steps.find(s=>s.hidden);if(h)h.hidden=false};
+ app.querySelector('#allStep').onclick=()=>steps.forEach(s=>s.hidden=false);
+ app.querySelectorAll('.q').forEach(el=>{const k=+el.dataset.k,z=c.quiz[k];
+  const show=j=>{el.querySelectorAll('.opt').forEach((b,m)=>{b.classList.toggle('right',m===z.a);b.classList.toggle('wrong',m===j&&j!==z.a)});const w=el.querySelector('.why');w.hidden=false;w.innerHTML=(j===z.a?'<b style="color:var(--ok)">정답</b> ':'<b style="color:var(--bad)">다시 생각해 봅시다</b> ')+z.w;math(w)};
+  if(q[k]!=null)show(q[k]);
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;S.quiz[id]=S.quiz[id]||{};S.quiz[id][k]=j;save();show(j)})});
+ const ta=app.querySelector('#essay');ta.oninput=()=>{S.essay[id]=ta.value;save()};
+ app.querySelector('#doneBox').onchange=e=>{S.done[id]=e.target.checked;save()};
+ app.querySelector('#copyAI').onclick=async()=>{
+  const txt=`당신은 고등학교 물리 교사입니다. 아래 학생 답안을 채점 기준에 따라 검토해 주세요.\n- 각 기준을 충족/부분 충족/미충족으로 판정하고 근거 문장을 인용할 것\n- 과학적 오류나 오개념이 있으면 지적할 것\n- 정답을 대신 써 주지 말고, 보완할 방향을 질문 2개로 제시할 것\n\n[주제] ${x.n}. ${x.t}\n[문제] ${c.es.q}\n[채점 기준]\n${c.es.ru.map((r,k)=>`${k+1}) ${r}`).join('\n')}\n\n[학생 답안]\n${ta.value||'(아직 작성하지 않음)'}`;
+  const m=app.querySelector('#copyMsg');try{await navigator.clipboard.writeText(txt);m.textContent='복사했습니다. AI 대화창에 붙여 넣으세요.'}catch(e){m.textContent='복사가 막혀 있습니다. 아래 상자의 내용을 직접 선택해 복사하세요.';const p=document.createElement('textarea');p.value=txt;p.readOnly=true;m.after(p)}};
+ if(c.sim)mountSim(c.sim,app.querySelector('#simhost'));
+}
+
+/* ---------- 시뮬레이션 ---------- */
+const SIMS={
+ vector:{name:'벡터 합성기',hint:'두 벡터의 크기와 방향을 바꾸며 합(파랑)과 차(주홍)를 비교해 보세요. 사잇각이 120°이고 크기가 같을 때 합의 크기는?',use:['u1-t02','u1-t03']},
+ graph:{name:'운동 그래프 실험대',hint:'처음 위치·처음 속도·가속도를 정하고 실행하면 수레의 운동과 x–t, v–t, a–t 그래프가 함께 그려집니다. v–t 그래프의 넓이와 x의 변화를 비교해 보세요.',use:['u1-t04','u1-t05','u1-t07','u1-t08','u1-t09','u1-t10']},
+ river:{name:'강 건너기',hint:'뱃머리 각도를 바꿔 건너는 시간과 떠내려가는 거리를 비교하세요. 0°는 강가에 수직, 음수는 상류 쪽입니다.',use:['u1-t06']},
+ tape:{name:'기록 타이머 테이프',hint:'타이머 주파수와 운동 조건을 바꾸면 테이프와 구간 속도 표가 바뀝니다. 구간 길이 차가 aT²과 같은지 확인하세요.',use:['u1-t11']},
+ proj:{name:'포물선 운동 발사대',hint:'속력·각도·공기 저항을 바꿔 궤적을 비교하세요. 공기 저항이 없을 때 도달 거리가 최대가 되는 각도는?'},
+ circ:{name:'원운동과 그림자',hint:'등속 원운동하는 점의 그림자(빨간 점)는 단진동을 합니다. 속도(파랑)와 가속도(빨강)의 방향을 확인하세요.'},
+ spring:{name:'용수철 진자',hint:'질량과 용수철 상수를 바꾸며 주기와 에너지 막대의 변화를 관찰하세요. 진폭은 주기에 영향을 줄까요?'},
+ orbit:{name:'궤도 실험실',hint:'발사 속력을 원궤도 속력에 대한 비로 정합니다. 1보다 작으면 타원, 1이면 원, √2 이상이면 탈출합니다.'},
+ collide:{name:'1차원 충돌',hint:'질량·속도·반발 계수를 정하고 충돌시켜 운동량과 운동 에너지가 어떻게 되는지 보세요.'},
+ gas:{name:'기체 분자 상자',hint:'온도·부피·분자 수를 바꾸며 압력과 속력 분포를 관찰하세요.'},
+ pv:{name:'P–V 과정과 열기관',hint:'과정을 고르고 부피비와 온도를 바꾸면 W, Q, ΔU가 계산됩니다. 카르노 순환의 효율도 확인하세요.'},
+ field:{name:'전기력선과 등전위선',hint:'두 전하의 크기와 부호를 바꾸어 전기장 모양을 관찰하세요.'},
+ rc:{name:'RC 충전과 방전',hint:'R과 C를 바꾸면 시간 상수 τ = RC가 달라집니다.'},
+ lorentz:{name:'자기장 속 대전 입자',hint:'자기력은 속도에 늘 수직이라 입자는 원운동합니다. 반지름과 주기가 무엇에 따라 달라지는지 보세요.'},
+ induction:{name:'자석과 코일 (패러데이 법칙)',hint:'자석이 코일에 가까워졌다 멀어질 때 자속 Φ와 유도 기전력 ε의 그래프를 비교하세요.'},
+ rlc:{name:'RLC 공명 회로',hint:'전원 주파수를 바꿔 전류가 최대가 되는 공진 주파수를 찾아보세요.'},
+ refract:{name:'굴절과 전반사',hint:'굴절률과 입사각을 바꾸어 굴절각과 전반사 조건을 확인하세요.'},
+ lens:{name:'렌즈와 거울의 상',hint:'물체 거리를 초점 안팎으로 옮기며 상의 위치·크기·종류가 어떻게 바뀌는지 보세요.'},
+ wave:{name:'파동과 중첩',hint:'진행파, 정상파, 맥놀이를 번갈아 보며 v = fλ와 중첩 원리를 확인하세요.'},
+ doppler:{name:'도플러 효과',hint:'음원 속력을 올리면 앞쪽 파면은 촘촘해지고 뒤쪽은 성겨집니다.'},
+ slit:{name:'이중 슬릿과 단일 슬릿',hint:'파장·슬릿 간격·스크린 거리를 바꾸어 무늬 간격의 변화를 관찰하세요.'},
+ photo:{name:'광전 효과',hint:'파장과 세기를 따로 바꿔 보세요. 전자가 튀어나오는지는 무엇이 결정할까요?'},
+ bohr:{name:'수소 원자 에너지 준위',hint:'전이할 두 준위를 골라 방출되는 빛의 파장과 계열을 확인하세요.'},
+ decay:{name:'방사성 붕괴와 반감기',hint:'400개의 원자가 확률적으로 붕괴합니다. 실제 곡선과 이론 곡선을 비교하세요.'}
+};
+let stopSim=()=>{};
+function cvs(host){const f=document.createElement('div');f.className='fig';const c=document.createElement('canvas');f.appendChild(c);host.appendChild(f);
+ const g=c.getContext('2d');const fit=()=>{const r=f.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;g.setTransform(d,0,0,d,0,0);return r};return{f,c,g,fit}}
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);const col=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color||'#888'};
+function rng(lb,id,min,max,step,val,unit){return `<label for="${id}">${lb} <b id="${id}v">${val}${unit}</b></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-u="${unit}">`}
+function arrow(g,x0,y0,x1,y1,c,w=3){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const a=Math.atan2(y1-y0,x1-x0),h=11;if(Math.hypot(x1-x0,y1-y0)<2)return;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));g.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));g.closePath();g.fill()}
+
+function mountSim(kind,host){
+ stopSim();stopSim=()=>{};
+ const wrap=document.createElement('div');wrap.className='sim';host.innerHTML='';host.appendChild(wrap);
+ const left=document.createElement('div');const ctl=document.createElement('div');ctl.className='ctl';wrap.append(left,ctl);
+ const K=cvs(left);let raf=0;const ro=new ResizeObserver(()=>draw&&draw());ro.observe(K.f);stopSim=()=>{cancelAnimationFrame(raf);ro.disconnect()};
+ let draw;const val=id=>+ctl.querySelector('#'+id).value;
+ const bind=()=>ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;draw()});
+ if(kind==='vector'){
+  ctl.innerHTML=rng('A의 크기','va',0,10,.5,6,'')+rng('A의 방향','ta',0,360,5,20,'°')+rng('B의 크기','vb',0,10,.5,6,'')+rng('B의 방향','tb',0,360,5,140,'°')+`<label for="vm">보기</label><select id="vm"><option value="t">삼각형법 (A+B)</option><option value="p">평행사변형법 (A+B)</option><option value="d">차 (A−B)</option></select><div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,A=val('va'),B=val('vb'),ta=val('ta')*Math.PI/180,tb=val('tb')*Math.PI/180,m=ctl.querySelector('#vm').value;
+   g.clearRect(0,0,W,H);const s=Math.min(W,H)/26,cx=W/2,cy=H/2;
+   g.strokeStyle=col('--grid');g.lineWidth=1;for(let x=cx%s;x<W;x+=s){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=cy%s;y<H;y+=s){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+   const ax=A*Math.cos(ta),ay=A*Math.sin(ta),bx=B*Math.cos(tb),by=B*Math.sin(tb),P=(x,y)=>[cx+x*s,cy-y*s];const [ox,oy]=P(0,0);
+   let rx,ry,txt;
+   if(m==='d'){rx=ax-bx;ry=ay-by;arrow(g,ox,oy,...P(ax,ay),col('--ink'));arrow(g,ox,oy,...P(bx,by),col('--mute'));arrow(g,...P(bx,by),...P(ax,ay),col('--red'),4);txt='|A−B|'}
+   else{rx=ax+bx;ry=ay+by;arrow(g,ox,oy,...P(ax,ay),col('--ink'));
+    if(m==='t'){arrow(g,...P(ax,ay),...P(rx,ry),col('--mute'))}else{arrow(g,ox,oy,...P(bx,by),col('--mute'));g.setLineDash([5,5]);g.strokeStyle=col('--mute');g.lineWidth=1.5;g.beginPath();g.moveTo(...P(ax,ay));g.lineTo(...P(rx,ry));g.lineTo(...P(bx,by));g.stroke();g.setLineDash([])}
+    arrow(g,ox,oy,...P(rx,ry),col('--blue'),4);txt='|A+B|'}
+   g.font='600 14px "IBM Plex Sans KR",sans-serif';g.fillStyle=col('--ink');const [lx,ly]=P(ax*1.05,ay*1.05);g.fillText('A',lx+6,ly-6);g.fillStyle=col('--mute');const [mx,my]=m==='t'?P(ax+bx*.6,ay+by*.6):P(bx*1.05,by*1.05);g.fillText('B',mx+6,my-6);
+   let th=Math.abs(val('ta')-val('tb'))%360;if(th>180)th=360-th;
+   ctl.querySelector('#rd').innerHTML=`사잇각 θ = ${th}°<br>${txt} = <b>${Math.hypot(rx,ry).toFixed(2)}</b><br>성분: (${rx.toFixed(2)}, ${ry.toFixed(2)})<br>방향: ${((Math.atan2(ry,rx)*180/Math.PI+360)%360).toFixed(0)}°`};
+  ctl.querySelector('#vm').onchange=()=>draw();bind();draw();
+ }
+ if(kind==='graph'){
+  ctl.innerHTML=rng('처음 위치 x₀','gx',-10,10,1,-5,' m')+rng('처음 속도 v₀','gv',-6,6,.5,2,' m/s')+rng('가속도 a','ga',-3,3,.25,0.5,' m/s²')+`<div class="row"><button class="btn pri" id="go">실행</button><button class="btn" id="rs">처음으로</button></div><div class="read" id="rd"></div>`;
+  let t=0,run=false,last=0;const TMAX=8;
+  const X=t=>val('gx')+val('gv')*t+.5*val('ga')*t*t,V=t=>val('gv')+val('ga')*t;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height;g.clearRect(0,0,W,H);
+   const track=46,pad=36;g.fillStyle=col('--grid');g.fillRect(0,0,W,track+14);
+   const xs=v=>pad+(v+30)/60*(W-2*pad);g.strokeStyle=col('--mute');g.lineWidth=1;g.beginPath();g.moveTo(pad,track);g.lineTo(W-pad,track);g.stroke();
+   g.font='12px "IBM Plex Sans KR",sans-serif';g.fillStyle=col('--mute');for(let v=-30;v<=30;v+=10){g.fillRect(xs(v),track-4,1,8);g.fillText(v,xs(v)-6,track+14)}
+   const cx=Math.max(pad,Math.min(W-pad,xs(X(t))));g.fillStyle=col('--blue');g.fillRect(cx-14,track-22,28,16);g.fillStyle=col('--ink');g.beginPath();g.arc(cx-8,track-4,4,0,7);g.arc(cx+8,track-4,4,0,7);g.fill();
+   arrow(g,cx,track-30,cx+V(t)*5,track-30,col('--red'),2);
+   const panels=[['x (m)',X,30],['v (m/s)',V,15],['a (m/s²)',()=>val('ga'),4]];const top=track+24,ph=(H-top-8)/3;
+   panels.forEach(([lb,f,lim],k)=>{const y0=top+k*ph,mid=y0+ph/2,sy=v=>mid-v/lim*(ph/2-8),sx=u=>pad+u/TMAX*(W-pad-12);
+    g.strokeStyle=col('--line');g.beginPath();g.moveTo(pad,mid);g.lineTo(W-12,mid);g.moveTo(pad,y0+4);g.lineTo(pad,y0+ph-4);g.stroke();
+    g.fillStyle=col('--mute');g.fillText(lb,4,y0+14);
+    if(k===1&&t>0){g.fillStyle=col('--blue2');g.beginPath();g.moveTo(sx(0),mid);for(let u=0;u<=t;u+=.05)g.lineTo(sx(u),sy(Math.max(-lim,Math.min(lim,f(u)))));g.lineTo(sx(t),mid);g.fill()}
+    g.strokeStyle=k===1?col('--blue'):k===0?col('--ink'):col('--red');g.lineWidth=2.5;g.beginPath();for(let u=0;u<=t;u+=.04){const yy=sy(Math.max(-lim,Math.min(lim,f(u))));u?g.lineTo(sx(u),yy):g.moveTo(sx(u),yy)}g.stroke()});
+   ctl.querySelector('#rd').innerHTML=`t = ${t.toFixed(2)} s<br>x = ${X(t).toFixed(2)} m<br>v = ${V(t).toFixed(2)} m/s<br>변위 Δx = ${(X(t)-X(0)).toFixed(2)} m<br><span class="note">= v–t 그래프의 색칠한 넓이(아래쪽은 −)</span>`};
+  const loop=ts=>{if(!run)return;if(last)t=Math.min(TMAX,t+(ts-last)/1000);last=ts;draw();if(t<TMAX)raf=requestAnimationFrame(loop);else run=false};
+  ctl.querySelector('#go').onclick=()=>{if(t>=TMAX)t=0;run=true;last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+  ctl.querySelector('#rs').onclick=()=>{run=false;t=0;draw()};
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;run=false;t=0;draw()});draw();
+ }
+ if(kind==='river'){
+  ctl.innerHTML=rng('강 폭','rw',20,120,5,60,' m')+rng('강물 속력','ru',0,6,.5,3,' m/s')+rng('배 속력(물 기준)','rv',1,8,.5,5,' m/s')+rng('뱃머리 각도','rt',-80,80,1,0,'°')+`<div class="row"><button class="btn pri" id="go">출발</button></div><div class="read" id="rd"></div>`;
+  let t=0,run=false,last=0;
+  const P=()=>{const w=val('rw'),u=val('ru'),v=val('rv'),th=val('rt')*Math.PI/180,vy=v*Math.cos(th),vx=u+v*Math.sin(th);return{w,u,v,vy,vx,T:w/vy}};
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,p=P();g.clearRect(0,0,W,H);
+   const bank=34,y0=H-bank,y1=bank,sc=(y0-y1)/p.w,x0=W*0.3;
+   g.fillStyle=col('--grid');g.fillRect(0,0,W,bank);g.fillRect(0,H-bank,W,bank);
+   g.fillStyle=col('--blue2');g.fillRect(0,y1,W,y0-y1);
+   g.strokeStyle=col('--blue');g.lineWidth=1;for(let i=0;i<5;i++){const yy=y1+(i+.5)*(y0-y1)/5;arrow(g,20+((t*p.u*sc*3+i*40)%60),yy,20+((t*p.u*sc*3+i*40)%60)+Math.max(4,p.u*8),yy,col('--blue'),1.5)}
+   g.setLineDash([4,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(x0,y0);g.lineTo(x0,y1);g.stroke();g.setLineDash([]);
+   const tt=Math.min(t,p.T),bx=x0+p.vx*tt*sc,by=y0-p.vy*tt*sc;
+   g.strokeStyle=col('--red');g.lineWidth=2;g.beginPath();g.moveTo(x0,y0);g.lineTo(bx,by);g.stroke();
+   g.save();g.translate(bx,by);g.rotate(val('rt')*Math.PI/180);g.fillStyle=col('--ink');g.beginPath();g.moveTo(0,-14);g.lineTo(7,6);g.lineTo(-7,6);g.closePath();g.fill();g.restore();
+   g.font='12px "IBM Plex Sans KR",sans-serif';g.fillStyle=col('--mute');g.fillText('출발',x0-12,H-12);g.fillText('맞은편 정면',x0-28,22);
+   const ok=p.vy>0;ctl.querySelector('#rd').innerHTML=ok?`가로지르는 성분 v⊥ = ${p.vy.toFixed(2)} m/s<br>건너는 시간 = <b>${p.T.toFixed(2)} s</b><br>떠내려간 거리 = <b>${(p.vx*p.T).toFixed(1)} m</b><br>지면 기준 속력 = ${Math.hypot(p.vx,p.vy).toFixed(2)} m/s<br><span class="note">정면 도착 각도: ${p.v>p.u?(-Math.asin(p.u/p.v)*180/Math.PI).toFixed(1)+'°':'불가능 (배가 물살보다 느림)'}</span>`:'건널 수 없는 각도입니다.'};
+  const loop=ts=>{if(!run)return;if(last)t+=(ts-last)/1000*Math.max(1,P().T/6);last=ts;draw();if(t<P().T)raf=requestAnimationFrame(loop);else run=false};
+  ctl.querySelector('#go').onclick=()=>{t=0;run=true;last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;run=false;t=0;draw()});draw();
+ }
+ const anim=step=>{let last=0;const f=ts=>{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;if(step(dt)!==false)raf=requestAnimationFrame(f)};cancelAnimationFrame(raf);raf=requestAnimationFrame(f)};
+ const setR=html=>{const r=ctl.querySelector('#rd');if(r)r.innerHTML=html};
+ const FONT='12px "IBM Plex Sans KR",sans-serif';
+ const axes=(g,x0,y0,w,h,lx,ly)=>{g.strokeStyle=col('--mute');g.lineWidth=1;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+w,y0);g.moveTo(x0,y0);g.lineTo(x0,y0-h);g.stroke();g.font=FONT;g.fillStyle=col('--mute');g.fillText(lx,x0+w-24,y0+14);g.fillText(ly,x0+4,y0-h+12)};
+ const sel=(lb,id,opts)=>`<label for="${id}">${lb}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+ const selv=id=>ctl.querySelector('#'+id).value;
+ const bindSel=()=>ctl.querySelectorAll('select').forEach(s=>s.onchange=()=>draw());
+
+ if(kind==='proj'){
+  ctl.innerHTML=rng('처음 속력 v₀','pv',5,40,1,20,' m/s')+rng('던진 각도 θ','pt',0,90,1,45,'°')+rng('공기 저항 계수 k/m','pk',0,.3,.01,0,' /s')+rng('처음 높이','ph',0,40,1,0,' m')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,v0=val('pv'),th=val('pt')*Math.PI/180,k=val('pk'),h0=val('ph'),G=9.8;g.clearRect(0,0,W,H);
+   const path=kk=>{let x=0,y=h0,vx=v0*Math.cos(th),vy=v0*Math.sin(th),t=0,P=[[0,h0]],top=h0;while(y>=0&&t<30){const dt=.002;vx+=-kk*vx*dt;vy+=(-G-kk*vy)*dt;x+=vx*dt;y+=vy*dt;t+=dt;top=Math.max(top,y);if(P.length<4000&&Math.round(t/dt)%10===0)P.push([x,y])}return{P,x,t,top}};
+   const a=path(0),b=path(k),mx=Math.max(a.x,10)*1.08,my=Math.max(a.top,5)*1.15,sc=Math.min((W-60)/mx,(H-50)/my),ox=40,oy=H-30;
+   axes(g,ox,oy,W-60,H-50,'x (m)','y (m)');
+   const line=(P,c,d)=>{g.strokeStyle=c;g.lineWidth=2.5;g.setLineDash(d);g.beginPath();P.forEach(([x,y],i)=>{const X=ox+x*sc,Y=oy-y*sc;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.setLineDash([])};
+   line(a.P,col('--blue'),k?[6,5]:[]);if(k)line(b.P,col('--red'),[]);
+   g.fillStyle=col('--blue');for(let i=0;i<a.P.length;i+=50){const [x,y]=a.P[i];g.beginPath();g.arc(ox+x*sc,oy-y*sc,2.5,0,7);g.fill()}
+   setR(`비행 시간 = <b>${a.t.toFixed(2)} s</b><br>최고점 높이 = ${a.top.toFixed(1)} m<br>수평 도달 거리 = <b>${a.x.toFixed(1)} m</b>${k?`<br><span style="color:var(--red)">공기 저항 있음: ${b.x.toFixed(1)} m, ${b.t.toFixed(2)} s</span>`:''}<br><span class="note">점 간격 0.1 s — 수평 간격이 일정한지 보세요.</span>`)};
+  bind();draw();
+ }
+ if(kind==='circ'){
+  ctl.innerHTML=rng('반지름 r','cr',.5,2,.1,1,' m')+rng('각속도 ω','cw',.5,4,.1,1.5,' rad/s')+`<div class="read" id="rd"></div>`;let t=0,trace=[];
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,R=val('cr'),w=val('cw');g.clearRect(0,0,W,H);const s=Math.min(W*.35,H*.8)/2/2.2,cx=W*.25,cy=H/2,ph=w*t;
+   g.strokeStyle=col('--line');g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,R*s*2,0,7);g.stroke();const px=cx+R*s*2*Math.cos(ph),py=cy-R*s*2*Math.sin(ph);
+   arrow(g,px,py,px-Math.sin(ph)*R*w*s*.8,py-Math.cos(ph)*R*w*s*.8,col('--blue'),2.5);arrow(g,px,py,px+(cx-px)*Math.min(1,w*w*.25),py+(cy-py)*Math.min(1,w*w*.25),col('--red'),2.5);
+   g.fillStyle=col('--ink');g.beginPath();g.arc(px,py,7,0,7);g.fill();g.setLineDash([3,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(px,py);g.lineTo(px,cy+R*s*2+14);g.stroke();g.setLineDash([]);
+   g.fillStyle=col('--red');g.beginPath();g.arc(px,cy+R*s*2+14,5,0,7);g.fill();
+   const gx=W*.52,gw=W*.45;axes(g,gx,cy,gw,cy-12,'t','x');g.strokeStyle=col('--ink');g.lineWidth=2;g.beginPath();trace.forEach(([tt,x],i)=>{const X=gx+(tt-(t-8>0?t-8:0))/8*gw,Y=cy-x/2.2*(cy-20);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();
+   g.font=FONT;g.fillStyle=col('--blue');g.fillText('v (접선)',10,18);g.fillStyle=col('--red');g.fillText('a (중심 방향)',10,34);
+   setR(`주기 T = 2π/ω = <b>${(2*Math.PI/w).toFixed(2)} s</b><br>속력 v = rω = ${(R*w).toFixed(2)} m/s<br>구심 가속도 a = rω² = <b>${(R*w*w).toFixed(2)} m/s²</b><br>그림자의 운동: x = r cos ωt (단진동)`)};
+  anim(dt=>{t+=dt;trace.push([t,val('cr')*Math.cos(val('cw')*t)]);trace=trace.filter(p=>p[0]>t-8);draw()});
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;trace=[]});
+ }
+ if(kind==='spring'){
+  ctl.innerHTML=rng('질량 m','sm',.2,4,.1,1,' kg')+rng('용수철 상수 k','sk',5,100,1,40,' N/m')+rng('진폭 A','sa',.05,.4,.01,.2,' m')+`<div class="read" id="rd"></div>`;let t=0;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,m=val('sm'),k=val('sk'),A=val('sa'),w=Math.sqrt(k/m),x=A*Math.cos(w*t),v=-A*w*Math.sin(w*t);g.clearRect(0,0,W,H);
+   const y=H*.35,x0=30,eq=W*.45,s=(W*.3)/.4,bx=eq+x*s;g.fillStyle=col('--mute');g.fillRect(x0-8,y-40,8,80);g.fillRect(x0,y+22,W*.85,3);
+   g.strokeStyle=col('--ink');g.lineWidth=2;g.beginPath();g.moveTo(x0,y);for(let i=0;i<=24;i++){const X=x0+(bx-25-x0)*i/24;g.lineTo(X,y+(i%2?-12:12)*(i&&i<24?1:0))}g.lineTo(bx-25,y);g.stroke();
+   g.fillStyle=col('--blue');g.fillRect(bx-25,y-22,50,44);g.setLineDash([4,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(eq,y-50);g.lineTo(eq,y+30);g.stroke();g.setLineDash([]);
+   const KE=.5*m*v*v,PE=.5*k*x*x,E=.5*k*A*A,bw=60,by=H-20,bh=H*.42;[['운동 E',KE,col('--blue')],['탄성 E',PE,col('--red')],['역학적 E',E,col('--ink')]].forEach(([n,e,c],i)=>{const hh=e/E*bh;g.fillStyle=c;g.fillRect(W*.2+i*(bw+30),by-hh,bw,hh);g.fillStyle=col('--mute');g.font=FONT;g.fillText(n,W*.2+i*(bw+30),by+14)});
+   setR(`주기 T = 2π√(m/k) = <b>${(2*Math.PI/w).toFixed(2)} s</b><br>최대 속력 = Aω = ${(A*w).toFixed(2)} m/s<br>역학적 에너지 ½kA² = ${E.toFixed(3)} J<br>지금 x = ${x.toFixed(3)} m`)};
+  anim(dt=>{t+=dt;draw()});bind();
+ }
+ if(kind==='orbit'){
+  ctl.innerHTML=rng('처음 속력 / 원궤도 속력','ov',.4,1.5,.01,.8,'')+`<div class="row"><button class="btn" id="rs">다시 발사</button></div><div class="read" id="rd"></div>`;
+  let st;const reset=()=>{st={x:1,y:0,vx:0,vy:val('ov'),t:0,tr:[],rmin:1,rmax:1,sweep:[]}};reset();
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,s=Math.min(W,H)/6,cx=W/2+s*.8,cy=H/2;g.clearRect(0,0,W,H);
+   st.sweep.forEach((p,i)=>{g.fillStyle=i%2?'rgba(229,72,45,.15)':'rgba(31,79,209,.15)';g.beginPath();g.moveTo(cx,cy);p.forEach(([x,y])=>g.lineTo(cx+x*s,cy-y*s));g.closePath();g.fill()});
+   g.strokeStyle=col('--mute');g.lineWidth=1.5;g.beginPath();st.tr.forEach(([x,y],i)=>i?g.lineTo(cx+x*s,cy-y*s):g.moveTo(cx+x*s,cy-y*s));g.stroke();
+   g.fillStyle='#f2b233';g.beginPath();g.arc(cx,cy,12,0,7);g.fill();g.fillStyle=col('--blue');g.beginPath();g.arc(cx+st.x*s,cy-st.y*s,6,0,7);g.fill();
+   const rr=Math.hypot(st.x,st.y),v=Math.hypot(st.vx,st.vy),E=v*v/2-1/rr;
+   setR(`거리 r = ${rr.toFixed(2)}, 속력 v = ${v.toFixed(2)}<br>면적 속도 ½|r×v| = <b>${(.5*Math.abs(st.x*st.vy-st.y*st.vx)).toFixed(3)}</b> (일정)<br>최소·최대 거리: ${st.rmin.toFixed(2)} / ${st.rmax.toFixed(2)}<br>역학적 에너지 ${E.toFixed(3)} ${E>=0?'≥ 0 → 탈출':'< 0 → 묶인 궤도'}<br><span class="note">색칠한 부채꼴은 같은 시간 간격 동안 쓸고 간 넓이입니다. 탈출 속도 = √2 × 원궤도 속도</span>`)};
+  let acc=0,cur=[];anim(dt=>{for(let i=0;i<40;i++){const h=dt/40*2,rr=Math.hypot(st.x,st.y),a=-1/(rr*rr*rr);st.vx+=a*st.x*h;st.vy+=a*st.y*h;st.x+=st.vx*h;st.y+=st.vy*h;st.t+=h;acc+=h}
+   const rr=Math.hypot(st.x,st.y);st.rmin=Math.min(st.rmin,rr);st.rmax=Math.max(st.rmax,rr);st.tr.push([st.x,st.y]);if(st.tr.length>3000)st.tr.shift();cur.push([st.x,st.y]);if(acc>.8){st.sweep.push(cur);cur=[[st.x,st.y]];acc=0;if(st.sweep.length>8)st.sweep.shift()}if(rr>6)return draw(),false;draw()});
+  ctl.querySelector('#rs').onclick=()=>{reset();cur=[];mountSimRestart()};
+  const mountSimRestart=()=>{anim(dt=>{for(let i=0;i<40;i++){const h=dt/40*2,rr=Math.hypot(st.x,st.y),a=-1/(rr*rr*rr);st.vx+=a*st.x*h;st.vy+=a*st.y*h;st.x+=st.vx*h;st.y+=st.vy*h;acc+=h}const rr=Math.hypot(st.x,st.y);st.rmin=Math.min(st.rmin,rr);st.rmax=Math.max(st.rmax,rr);st.tr.push([st.x,st.y]);if(st.tr.length>3000)st.tr.shift();cur.push([st.x,st.y]);if(acc>.8){st.sweep.push(cur);cur=[[st.x,st.y]];acc=0;if(st.sweep.length>8)st.sweep.shift()}if(rr>6)return draw(),false;draw()})};
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;reset();cur=[];mountSimRestart()});
+ }
+ if(kind==='collide'){
+  ctl.innerHTML=rng('질량 m₁','m1',1,5,.5,2,' kg')+rng('질량 m₂','m2',1,5,.5,1,' kg')+rng('속도 v₁','v1',-4,4,.5,3,' m/s')+rng('속도 v₂','v2',-4,4,.5,-1,' m/s')+rng('반발 계수 e','ce',0,1,.05,1,'')+`<div class="row"><button class="btn pri" id="go">충돌 실행</button></div><div class="read" id="rd"></div>`;
+  let st;const reset=()=>{st={x1:-3,x2:2,u1:val('v1'),u2:val('v2'),hit:false}};reset();
+  const after=()=>{const m1=val('m1'),m2=val('m2'),v1=val('v1'),v2=val('v2'),e=val('ce'),P=m1*v1+m2*v2;return[(P-m2*e*(v1-v2))/(m1+m2),(P+m1*e*(v1-v2))/(m1+m2)]};
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,s=W/12,cx=W/2,y=H*.45;g.clearRect(0,0,W,H);g.fillStyle=col('--line');g.fillRect(0,y+30,W,3);
+   const m1=val('m1'),m2=val('m2'),w1=20+m1*10,w2=20+m2*10;g.fillStyle=col('--blue');g.fillRect(cx+st.x1*s-w1/2,y+30-w1,w1,w1);g.fillStyle=col('--red');g.fillRect(cx+st.x2*s-w2/2,y+30-w2,w2,w2);
+   const [a1,a2]=after(),m=[m1,m2],v=[val('v1'),val('v2')],KE0=.5*m1*v[0]**2+.5*m2*v[1]**2,KE1=.5*m1*a1*a1+.5*m2*a2*a2;
+   setR(`충돌 후 v₁′ = <b>${a1.toFixed(2)}</b>, v₂′ = <b>${a2.toFixed(2)}</b> m/s<br>운동량: ${(m1*v[0]+m2*v[1]).toFixed(2)} → ${(m1*a1+m2*a2).toFixed(2)} kg·m/s<br>운동 에너지: ${KE0.toFixed(2)} → ${KE1.toFixed(2)} J (손실 ${(KE0-KE1).toFixed(2)} J)<br><span class="note">e = 1 탄성, 0 &lt; e &lt; 1 비탄성, e = 0 완전 비탄성</span>`)};
+  ctl.querySelector('#go').onclick=()=>{reset();const m1=val('m1'),m2=val('m2');anim(dt=>{st.x1+=st.u1*dt;st.x2+=st.u2*dt;const gap=(st.x2-st.x1)*K.f.clientWidth/12-((20+m1*10)+(20+m2*10))/2;if(!st.hit&&gap<=0&&st.u1>st.u2){st.hit=true;[st.u1,st.u2]=after()}draw();return Math.abs(st.x1)<7&&Math.abs(st.x2)<7});};
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;reset();draw()});draw();
+ }
+ if(kind==='gas'){
+  ctl.innerHTML=rng('절대 온도 T','gt',100,600,10,300,' K')+rng('부피(상자 너비)','gw',.4,1,.05,1,'')+rng('분자 수 N','gn',20,200,10,80,'')+`<div class="read" id="rd"></div>`;
+  let ps=[],imp=0,clock=0,P=0;const make=()=>{ps=[];const N=val('gn'),s=Math.sqrt(val('gt')/300);for(let i=0;i<N;i++){const a=Math.random()*7,sp=Math.hypot(rn(),rn())*s;ps.push({x:Math.random(),y:Math.random(),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp})}};
+  const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};make();
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,bw=(W*.6)*val('gw');g.clearRect(0,0,W,H);g.strokeStyle=col('--ink');g.lineWidth=3;g.strokeRect(10,10,bw,H-20);g.fillStyle=col('--mute');g.fillRect(10+bw,10,8,H-20);
+   ps.forEach(p=>{const sp=Math.hypot(p.vx,p.vy);g.fillStyle=sp>1.6?col('--red'):col('--blue');g.beginPath();g.arc(10+p.x*bw,10+p.y*(H-20),3,0,7);g.fill()});
+   const hx=W*.68,hw=W*.3,bins=new Array(12).fill(0);ps.forEach(p=>{const b=Math.min(11,Math.floor(Math.hypot(p.vx,p.vy)/.35));bins[b]++});const mx=Math.max(...bins,1);
+   axes(g,hx,H-24,hw,H-50,'속력','수');bins.forEach((c,i)=>{g.fillStyle=col('--blue');g.fillRect(hx+i*hw/12+1,H-24-c/mx*(H-70),hw/12-2,c/mx*(H-70))});
+   setR(`압력(상대값) P ≈ <b>${P.toFixed(2)}</b><br>PV/(NT) ≈ ${(P*val('gw')/(val('gn')*val('gt'))*1e4).toFixed(2)} (거의 일정)<br><span class="note">빨간 점은 빠른 분자. 온도가 높을수록 속력 분포가 오른쪽으로 넓게 퍼집니다.</span>`)};
+  anim(dt=>{const w=val('gw');ps.forEach(p=>{p.x+=p.vx*dt*.35/w;p.y+=p.vy*dt*.35;if(p.x<0){p.x=-p.x;p.vx=-p.vx}if(p.x>1){p.x=2-p.x;imp+=2*Math.abs(p.vx);p.vx=-p.vx}if(p.y<0){p.y=-p.y;p.vy=-p.vy}if(p.y>1){p.y=2-p.y;p.vy=-p.vy}});clock+=dt;if(clock>1){P=imp/clock;imp=0;clock=0}draw()});
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;make();imp=0;clock=0});
+ }
+ if(kind==='pv'){
+  ctl.innerHTML=sel('과정','pp',[['iso','등온 팽창'],['bar','등압 팽창'],['cho','등적 가열'],['adi','단열 팽창'],['car','카르노 순환']])+rng('부피비 V₂/V₁ (가열 시 온도비)','pr',1.2,4,.1,2,'')+rng('고온 T_H','ph2',300,800,10,500,' K')+rng('저온 T_C (카르노)','pc',200,450,10,300,' K')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,p=selv('pp'),q=val('pr'),Th=val('ph2'),Tc=Math.min(val('pc'),Th-10),n=1,R=8.31,gm=5/3,V1=.01;g.clearRect(0,0,W,H);
+   const P=(V,T)=>n*R*T/V;let segs=[],txt='';
+   const iso=(Va,Vb,T)=>{const a=[];for(let i=0;i<=60;i++){const V=Va+(Vb-Va)*i/60;a.push([V,P(V,T)])}return a},adi=(Va,Vb,Ta)=>{const Pa=P(Va,Ta),a=[];for(let i=0;i<=60;i++){const V=Va+(Vb-Va)*i/60;a.push([V,Pa*Math.pow(Va/V,gm)])}return a};
+   if(p==='iso'){segs=[iso(V1,V1*q,Th)];const Wk=n*R*Th*Math.log(q);txt=`ΔU = 0<br>W = nRT ln(V₂/V₁) = ${Wk.toFixed(0)} J<br>Q = W = <b>${Wk.toFixed(0)} J</b>`}
+   if(p==='bar'){const P0=P(V1,Th);segs=[[[V1,P0],[V1*q,P0]]];const Wk=P0*(V1*q-V1),dU=1.5*n*R*Th*(q-1);txt=`W = PΔV = ${Wk.toFixed(0)} J<br>ΔU = (3/2)nRΔT = ${dU.toFixed(0)} J<br>Q = ΔU + W = <b>${(dU+Wk).toFixed(0)} J</b>`}
+   if(p==='cho'){segs=[[[V1,P(V1,Th)],[V1,P(V1,Th*q)]]];const dU=1.5*n*R*Th*(q-1);txt=`W = 0<br>Q = ΔU = <b>${dU.toFixed(0)} J</b>`}
+   if(p==='adi'){segs=[adi(V1,V1*q,Th)];const T2=Th*Math.pow(1/q,gm-1),dU=1.5*n*R*(T2-Th);txt=`Q = 0<br>T: ${Th} → ${T2.toFixed(0)} K<br>W = −ΔU = <b>${(-dU).toFixed(0)} J</b>`}
+   if(p==='car'){const V2=V1*q,V3=V2*Math.pow(Th/Tc,1/(gm-1)),V4=V1*Math.pow(Th/Tc,1/(gm-1));segs=[iso(V1,V2,Th),adi(V2,V3,Th),iso(V3,V4,Tc),adi(V4,V1,Tc)];const Qh=n*R*Th*Math.log(q),Qc=n*R*Tc*Math.log(q);txt=`Q_H = ${Qh.toFixed(0)} J, Q_C = ${Qc.toFixed(0)} J<br>W = ${(Qh-Qc).toFixed(0)} J<br>효율 e = 1 − T_C/T_H = <b>${((1-Tc/Th)*100).toFixed(1)} %</b>`}
+   const all=segs.flat(),mv=Math.max(...all.map(a=>a[0]))*1.1,mp=Math.max(...all.map(a=>a[1]))*1.15,ox=50,oy=H-30,sx=V=>ox+V/mv*(W-70),sy=Pp=>oy-Pp/mp*(H-50);
+   axes(g,ox,oy,W-70,H-50,'V','P');
+   if(p!=='cho'){g.fillStyle=col('--blue2');g.beginPath();if(p==='car'){all.forEach(([V,Pp],i)=>i?g.lineTo(sx(V),sy(Pp)):g.moveTo(sx(V),sy(Pp)))}else{g.moveTo(sx(all[0][0]),oy);all.forEach(([V,Pp])=>g.lineTo(sx(V),sy(Pp)));g.lineTo(sx(all[all.length-1][0]),oy)}g.closePath();g.fill()}
+   segs.forEach((sg,i)=>{g.strokeStyle=[col('--red'),col('--blue'),col('--ink'),col('--blue')][i]||col('--ink');g.lineWidth=2.5;g.beginPath();sg.forEach(([V,Pp],j)=>j?g.lineTo(sx(V),sy(Pp)):g.moveTo(sx(V),sy(Pp)));g.stroke();const [V,Pp]=sg[sg.length-1],[Va,Pa]=sg[sg.length-2];arrow(g,sx(Va),sy(Pa),sx(V),sy(Pp),g.strokeStyle,2)});
+   setR(`단원자 이상 기체 1 mol, T₁ = ${Th} K<br>${txt}<br><span class="note">색칠한 넓이 = 기체가 한 일</span>`)};
+  bind();bindSel();draw();
+ }
+ if(kind==='field'){
+  ctl.innerHTML=rng('전하 q₁','q1',-3,3,1,2,'')+rng('전하 q₂','q2',-3,3,1,-2,'')+rng('전하 사이 거리','qd',.4,1.6,.1,1,'')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,s=Math.min(W,H)/3,d=val('qd'),Q=[[val('q1'),W/2-d*s/2,H/2],[val('q2'),W/2+d*s/2,H/2]];g.clearRect(0,0,W,H);
+   const V=(x,y)=>Q.reduce((a,[q,qx,qy])=>a+q/Math.max(6,Math.hypot(x-qx,y-qy)),0),E=(x,y)=>Q.reduce((a,[q,qx,qy])=>{const dx=x-qx,dy=y-qy,r3=Math.pow(Math.max(36,dx*dx+dy*dy),1.5);return[a[0]+q*dx/r3,a[1]+q*dy/r3]},[0,0]);
+   const step=6;for(let x=0;x<W;x+=step)for(let y=0;y<H;y+=step){const v=V(x+3,y+3)*30;const a=Math.min(.35,Math.abs(v)/20);g.fillStyle=v>0?`rgba(229,72,45,${a})`:`rgba(31,79,209,${a})`;g.fillRect(x,y,step,step)}
+   g.strokeStyle=col('--mute');g.lineWidth=1;const lv=[-.12,-.06,-.03,-.015,.015,.03,.06,.12];
+   for(let x=0;x<W;x+=4)for(let y=0;y<H;y+=4){const v=V(x,y);for(const L of lv){if((V(x+4,y)-L)*(v-L)<0||(V(x,y+4)-L)*(v-L)<0){g.fillStyle=col('--ink');g.fillRect(x,y,1.5,1.5)}}}
+   g.lineWidth=1.6;Q.forEach(([q,qx,qy])=>{if(!q)return;const n=Math.abs(q)*6;for(let i=0;i<n;i++){let x=qx+10*Math.cos(i/n*6.283),y=qy+10*Math.sin(i/n*6.283);g.strokeStyle=col('--ink');g.beginPath();g.moveTo(x,y);for(let k=0;k<600;k++){const [ex,ey]=E(x,y),m=Math.hypot(ex,ey)||1,sgn=q>0?1:-1;x+=sgn*ex/m*3;y+=sgn*ey/m*3;g.lineTo(x,y);if(x<0||y<0||x>W||y>H||Q.some(([q2,a,b])=>q2&&Math.hypot(x-a,y-b)<8))break}g.stroke();if(q<0)continue}});
+   Q.forEach(([q,qx,qy])=>{if(!q)return;g.fillStyle=q>0?col('--red'):col('--blue');g.beginPath();g.arc(qx,qy,11,0,7);g.fill();g.fillStyle='#fff';g.font='bold 14px sans-serif';g.fillText(q>0?'+':'−',qx-4,qy+5)});
+   setR(`선: 전기력선(+에서 나와 −로 들어감)<br>점선: 등전위선<br>바탕색: 전위(빨강 +, 파랑 −)<br><span class="note">전기력선은 등전위선과 항상 수직입니다.</span>`)};
+  bind();draw();
+ }
+ if(kind==='rc'){
+  ctl.innerHTML=sel('과정','rm',[['c','충전'],['d','방전']])+rng('저항 R','rr',1,20,1,10,' kΩ')+rng('전기 용량 C','rcap',10,200,10,100,' μF')+rng('전원 전압 ε','re',1,12,1,9,' V')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,R=val('rr')*1e3,C=val('rcap')*1e-6,e=val('re'),tau=R*C,ch=selv('rm')==='c',T=5*tau;g.clearRect(0,0,W,H);
+   const ox=50,oy=H-30,gw=W-70,gh=H-50,sx=t=>ox+t/T*gw;axes(g,ox,oy,gw,gh,'t (s)','');
+   const Vc=t=>ch?e*(1-Math.exp(-t/tau)):e*Math.exp(-t/tau),I=t=>e/R*Math.exp(-t/tau);
+   [[Vc,e,col('--blue'),'V_C'],[I,e/R,col('--red'),'I']].forEach(([f,m,c,n])=>{g.strokeStyle=c;g.lineWidth=2.5;g.beginPath();for(let i=0;i<=200;i++){const t=T*i/200,y=oy-f(t)/m*gh*.92;i?g.lineTo(sx(t),y):g.moveTo(sx(t),y)}g.stroke()});
+   g.setLineDash([4,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(sx(tau),oy);g.lineTo(sx(tau),oy-gh);g.stroke();g.setLineDash([]);g.fillStyle=col('--mute');g.font=FONT;g.fillText('τ',sx(tau)+4,oy-gh+14);
+   g.fillStyle=col('--blue');g.fillText('V_C',W-60,24);g.fillStyle=col('--red');g.fillText('I',W-60,40);
+   setR(`시간 상수 τ = RC = <b>${tau.toFixed(3)} s</b><br>τ 후 V_C = ${(ch?63.2:36.8)}% of ε<br>최대 전류 ε/R = ${(e/R*1000).toFixed(2)} mA<br>최종 저장 에너지 ½Cε² = ${(.5*C*e*e*1000).toFixed(2)} mJ`)};
+  bind();bindSel();draw();
+ }
+ if(kind==='lorentz'){
+  ctl.innerHTML=rng('자기장 B (종이에 들어가는 방향)','lb',.5,3,.1,1.5,' T')+rng('속력 v','lv',1,5,.5,3,'')+rng('질량 m','lm',1,4,.5,1,'')+sel('전하 부호','lq',[['1','양(+)'],['-1','음(−)']])+`<div class="read" id="rd"></div>`;
+  let st={x:0,y:0,vx:1,vy:0,tr:[]};const reset=()=>{st={x:0,y:0,vx:val('lv'),vy:0,tr:[]}};reset();
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,s=Math.min(W,H)/8,cx=W*.4,cy=H*.6;g.clearRect(0,0,W,H);g.fillStyle=col('--mute');g.font='14px sans-serif';for(let x=20;x<W;x+=40)for(let y=20;y<H;y+=40)g.fillText('×',x,y);
+   g.strokeStyle=col('--blue');g.lineWidth=2;g.beginPath();st.tr.forEach(([x,y],i)=>i?g.lineTo(cx+x*s,cy-y*s):g.moveTo(cx+x*s,cy-y*s));g.stroke();
+   const px=cx+st.x*s,py=cy-st.y*s;g.fillStyle=+selv('lq')>0?col('--red'):col('--blue');g.beginPath();g.arc(px,py,8,0,7);g.fill();arrow(g,px,py,px+st.vx*12,py-st.vy*12,col('--ink'),2);
+   const q=+selv('lq'),B=val('lb'),m=val('lm'),v=val('lv');setR(`반지름 r = mv/(|q|B) = <b>${(m*v/B).toFixed(2)}</b><br>주기 T = 2πm/(|q|B) = <b>${(2*Math.PI*m/B).toFixed(2)}</b> (속력과 무관)<br>회전 방향: ${q>0?'시계 반대':'시계'} 방향<br><span class="note">단위는 q=1을 기준으로 한 상대값</span>`)};
+  anim(dt=>{const q=+selv('lq'),B=val('lb'),m=val('lm');for(let i=0;i<20;i++){const h=dt/20,ax=q*st.vy*(-B)/m*-1,ay=q*(-st.vx)*(-B)/m*-1;const w=q*B/m,c=Math.cos(w*h),sn=Math.sin(w*h),vx=st.vx*c-st.vy*sn,vy=st.vx*sn+st.vy*c;st.vx=vx;st.vy=vy;st.x+=st.vx*h;st.y+=st.vy*h}st.tr.push([st.x,st.y]);if(st.tr.length>600)st.tr.shift();draw()});
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;reset()});ctl.querySelector('#lq').onchange=reset;
+ }
+ if(kind==='induction'){
+  ctl.innerHTML=rng('자석 왕복 빠르기','iw',.3,3,.1,1,'')+rng('코일 감은 수 N','in',50,500,50,200,'')+sel('자석 방향','ip',[['1','N극이 코일 쪽'],['-1','S극이 코일 쪽']])+`<div class="read" id="rd"></div>`;let t=0,hist=[];
+  const flux=x=>1/Math.pow(1+x*x,1.5);
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,w=val('iw'),N=val('in'),p=+selv('ip'),x=2.2*Math.cos(w*t)+2.6,y=H*.25,s=W/12,cx=W*.65;g.clearRect(0,0,W,H);
+   g.strokeStyle='#b87333';g.lineWidth=3;for(let i=0;i<8;i++){g.beginPath();g.ellipse(cx+i*6-20,y,8,34,0,0,7);g.stroke()}
+   const mx=cx-x*s-60;g.fillStyle=p>0?col('--red'):col('--blue');g.fillRect(mx,y-14,40,28);g.fillStyle=p>0?col('--blue'):col('--red');g.fillRect(mx-40,y-14,40,28);g.fillStyle='#fff';g.font='bold 13px sans-serif';g.fillText(p>0?'N':'S',mx+15,y+5);g.fillText(p>0?'S':'N',mx-25,y+5);
+   const emf=hist.length?hist[hist.length-1][2]:0,gx=60,gy=H-24,gw=W-80,gh=(H*.6)/2-10;
+   [[1,'Φ',col('--blue'),gy-gh-20],[2,'ε',col('--red'),gy]].forEach(([k,n,c,base])=>{const mid=base-gh/2;g.strokeStyle=col('--line');g.beginPath();g.moveTo(gx,mid);g.lineTo(gx+gw,mid);g.stroke();g.fillStyle=col('--mute');g.font=FONT;g.fillText(n,gx-20,mid+4);const mxv=k===1?1:Math.max(.01,...hist.map(h=>Math.abs(h[2])));g.strokeStyle=c;g.lineWidth=2;g.beginPath();hist.forEach((h,i)=>{const X=gx+i/300*gw,Y=mid-h[k]/mxv*gh/2;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()});
+   setR(`ε = −N ΔΦ/Δt<br>지금 유도 기전력(상대) = <b>${emf.toFixed(2)}</b><br><span class="note">자석이 가까워질 때와 멀어질 때 ε의 부호가 반대입니다(렌츠 법칙). 빠르게 움직일수록 ε가 커집니다.</span>`)};
+  anim(dt=>{const w=val('iw'),N=val('in'),p=+selv('ip');const prev=p*flux((2.2*Math.cos(w*t)+2.6-2.6)/1+1.4*0);t+=dt;const x0=2.2*Math.cos(w*t),Fi=p*flux(x0+2.4)*1+0,Fp=p*flux(2.2*Math.cos(w*(t-dt))+2.4);const emf=dt?-N*(Fi-Fp)/dt/100:0;hist.push([t,Fi,emf]);if(hist.length>300)hist.shift();draw()});
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;hist=[]});ctl.querySelector('#ip').onchange=()=>{hist=[]};
+ }
+ if(kind==='rlc'){
+  ctl.innerHTML=rng('저항 R','xr',5,100,5,20,' Ω')+rng('자체 유도 계수 L','xl',10,500,10,100,' mH')+rng('전기 용량 C','xc',1,100,1,10,' μF')+rng('전원 주파수 f','xf',10,1000,10,150,' Hz')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,R=val('xr'),L=val('xl')*1e-3,C=val('xc')*1e-6,f=val('xf'),V=10,f0=1/(2*Math.PI*Math.sqrt(L*C));g.clearRect(0,0,W,H);
+   const Z=ff=>Math.hypot(R,2*Math.PI*ff*L-1/(2*Math.PI*ff*C)),fmax=1000,ox=50,oy=H-30,gw=W-70,gh=H-50,sx=ff=>ox+ff/fmax*gw,Imax=V/R;axes(g,ox,oy,gw,gh,'f (Hz)','I');
+   g.strokeStyle=col('--blue');g.lineWidth=2.5;g.beginPath();for(let i=1;i<=400;i++){const ff=fmax*i/400,y=oy-V/Z(ff)/Imax*gh*.92;i>1?g.lineTo(sx(ff),y):g.moveTo(sx(ff),y)}g.stroke();
+   g.setLineDash([4,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(sx(f0),oy);g.lineTo(sx(f0),oy-gh);g.stroke();g.setLineDash([]);g.fillStyle=col('--red');g.beginPath();g.arc(sx(f),oy-V/Z(f)/Imax*gh*.92,6,0,7);g.fill();
+   const XL=2*Math.PI*f*L,XC=1/(2*Math.PI*f*C),z=Z(f),ph=Math.atan((XL-XC)/R)*180/Math.PI;
+   setR(`공진 주파수 f₀ = 1/(2π√LC) = <b>${f0.toFixed(1)} Hz</b><br>X_L = ${XL.toFixed(1)} Ω, X_C = ${XC.toFixed(1)} Ω<br>임피던스 Z = ${z.toFixed(1)} Ω<br>전류 실효값(전압 10 V) = ${(V/z).toFixed(3)} A<br>위상차 φ = ${ph.toFixed(1)}° (${ph>0?'유도성: 전류가 늦음':ph<0?'용량성: 전류가 앞섬':'공진'})`)};
+  bind();draw();
+ }
+ if(kind==='refract'){
+  ctl.innerHTML=rng('입사 매질 굴절률 n₁','n1',1,2.4,.01,1.5,'')+rng('굴절 매질 굴절률 n₂','n2',1,2.4,.01,1,'')+rng('입사각 θ₁','ri',0,89,1,30,'°')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,n1=val('n1'),n2=val('n2'),a=val('ri')*Math.PI/180,cx=W/2,cy=H/2,L=Math.min(W,H)*.45;g.clearRect(0,0,W,H);
+   g.fillStyle=`rgba(31,79,209,${(n1-1)*.15})`;g.fillRect(0,0,W,cy);g.fillStyle=`rgba(31,79,209,${(n2-1)*.15})`;g.fillRect(0,cy,W,H-cy);g.strokeStyle=col('--ink');g.lineWidth=1.5;g.beginPath();g.moveTo(0,cy);g.lineTo(W,cy);g.stroke();
+   g.setLineDash([4,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(cx,10);g.lineTo(cx,H-10);g.stroke();g.setLineDash([]);
+   arrow(g,cx-L*Math.sin(a),cy-L*Math.cos(a),cx,cy,col('--red'),3);const s2=n1*Math.sin(a)/n2,tir=s2>1,Rf=tir?1:Math.pow((n1*Math.cos(a)-n2*Math.sqrt(1-s2*s2))/(n1*Math.cos(a)+n2*Math.sqrt(1-s2*s2)),2);
+   g.globalAlpha=Math.max(.25,Rf);arrow(g,cx,cy,cx+L*Math.sin(a),cy-L*Math.cos(a),col('--red'),3);g.globalAlpha=1;
+   if(!tir){const b=Math.asin(s2);arrow(g,cx,cy,cx+L*Math.sin(b),cy+L*Math.cos(b),col('--red'),3)}
+   g.font=FONT;g.fillStyle=col('--ink');g.fillText('n₁ = '+n1,10,20);g.fillText('n₂ = '+n2,10,cy+20);
+   const crit=n1>n2?Math.asin(n2/n1)*180/Math.PI:null;
+   setR(`n₁ sin θ₁ = n₂ sin θ₂<br>굴절각 θ₂ = <b>${tir?'없음':(Math.asin(s2)*180/Math.PI).toFixed(1)+'°'}</b><br>임계각 = ${crit?crit.toFixed(1)+'°':'없음 (n₁ ≤ n₂)'}<br>${tir?'<b style="color:var(--red)">전반사</b>':'반사율 ≈ '+(Rf*100).toFixed(1)+'%'}`)};
+  bind();draw();
+ }
+ if(kind==='lens'){
+  ctl.innerHTML=sel('광학 기구','lt',[['cvx','볼록 렌즈'],['ccv','오목 렌즈'],['cm','오목 거울'],['xm','볼록 거울']])+rng('초점 거리 f','lf',5,20,1,10,' cm')+rng('물체 거리 a','la',2,40,1,25,' cm')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,t=selv('lt'),F=val('lf'),a=val('la'),f=(t==='cvx'||t==='cm')?F:-F,mir=t==='cm'||t==='xm',s=Math.min((W*.45)/42,4)*2.2,cx=mir?W*.6:W/2,cy=H/2,ho=5;g.clearRect(0,0,W,H);
+   g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();g.moveTo(10,cy);g.lineTo(W-10,cy);g.stroke();
+   g.strokeStyle=col('--blue');g.lineWidth=3;g.beginPath();g.moveTo(cx,cy-H*.38);g.lineTo(cx,cy+H*.38);g.stroke();
+   g.fillStyle=col('--ink');[-1,1].forEach(k=>{if(mir&&k>0)return;g.beginPath();g.arc(cx+k*F*s,cy,3,0,7);g.fill()});g.font=FONT;g.fillText('F',cx-F*s-4,cy+16);if(!mir)g.fillText('F',cx+F*s-4,cy+16);
+   const ox=cx-a*s,oyT=cy-ho*s;arrow(g,ox,cy,ox,oyT,col('--ink'),3);
+   const inv=1/f-1/a,b=Math.abs(inv)<1e-6?Infinity:1/inv,m=-b/a,hi=m*ho,real=b>0;
+   const ix=mir?(real?cx-b*s:cx+Math.abs(b)*s):(cx+b*s),iyT=cy-hi*s;
+   [ho,0,ho*.45].forEach(hh=>{const py=cy-hh*s;g.strokeStyle=col('--red');g.lineWidth=1.5;g.beginPath();g.moveTo(ox,oyT);g.lineTo(cx,py);g.stroke();
+    if(!isFinite(b)){return}
+    const dir=mir?-1:1;if(real){g.beginPath();g.moveTo(cx,py);const tx=ix,ty=iyT,ex=cx+(tx-cx)*3,ey=py+(ty-py)*3;g.lineTo(ex,ey);g.stroke()}
+    else{const vx=ix,vy=iyT,dx=cx-vx,dy=py-vy;g.beginPath();g.moveTo(cx,py);g.lineTo(cx+dx*3*(mir?1:1),py+dy*3);g.stroke();g.setLineDash([4,4]);g.strokeStyle=col('--mute');g.beginPath();g.moveTo(cx,py);g.lineTo(vx,vy);g.stroke();g.setLineDash([])}});
+   if(isFinite(b)&&Math.abs(ix)<W*3){g.globalAlpha=real?1:.55;arrow(g,ix,cy,ix,iyT,col('--blue'),3);g.globalAlpha=1}
+   setR(`1/a + 1/b = 1/f (f ${f>0?'> 0':'< 0'})<br>상 거리 b = <b>${isFinite(b)?b.toFixed(1)+' cm':'∞ (상이 생기지 않음)'}</b><br>배율 m = −b/a = ${isFinite(b)?m.toFixed(2):'—'}<br>${isFinite(b)?(real?'실상, ':'허상, ')+(m<0?'거꾸로 선 상':'바로 선 상')+(Math.abs(m)>1?', 확대':', 축소'):''}`)};
+  bind();bindSel();draw();
+ }
+ if(kind==='wave'){
+  ctl.innerHTML=sel('보기','wm',[['run','진행파 하나'],['stand','반대로 가는 두 파 → 정상파'],['beat','진동수가 조금 다른 두 파 → 맥놀이']])+rng('진폭 A','wa',.2,1,.05,.6,'')+rng('파장 λ','wl',.5,3,.1,1.5,' m')+rng('진동수 f','wf',.2,2,.1,.5,' Hz')+`<div class="read" id="rd"></div>`;let t=0;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,A=val('wa'),l=val('wl'),f=val('wf'),k=2*Math.PI/l,w=2*Math.PI*f,m=selv('wm'),L=6,sx=x=>20+x/L*(W-40),cy=H/2,sy=y=>cy-y*H*.18;g.clearRect(0,0,W,H);
+   g.strokeStyle=col('--line');g.beginPath();g.moveTo(20,cy);g.lineTo(W-20,cy);g.stroke();
+   const y1=x=>A*Math.sin(k*x-w*t),y2=x=>m==='stand'?A*Math.sin(k*x+w*t):A*Math.sin(k*1.12*x-w*1.12*t);
+   const plot=(fn,c,lw,d)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(d||[]);g.beginPath();for(let i=0;i<=300;i++){const x=L*i/300,y=sy(fn(x));i?g.lineTo(sx(x),y):g.moveTo(sx(x),y)}g.stroke();g.setLineDash([])};
+   if(m==='run'){plot(y1,col('--blue'),3);const px=sx(1.5);g.fillStyle=col('--red');g.beginPath();g.arc(px,sy(y1(1.5)),6,0,7);g.fill()}
+   else{plot(y1,col('--mute'),1.5,[5,4]);plot(y2,col('--mute'),1.5,[2,4]);plot(x=>y1(x)+y2(x),col('--blue'),3)}
+   setR(`파동의 속력 v = fλ = <b>${(f*l).toFixed(2)} m/s</b><br>주기 T = ${(1/f).toFixed(2)} s<br>${m==='stand'?`마디 간격 = λ/2 = ${(l/2).toFixed(2)} m`:m==='beat'?'합성파의 진폭이 주기적으로 커졌다 작아집니다.':'빨간 점(매질)은 위아래로만 진동하고 옆으로 이동하지 않습니다.'}`)};
+  anim(dt=>{t+=dt;draw()});bind();bindSel();
+ }
+ if(kind==='doppler'){
+  ctl.innerHTML=rng('음원 속력 / 소리 속력','dv',0,1.4,.05,.5,'')+`<div class="read" id="rd"></div>`;let t=0,fr=[],sxp=0,last=0;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,c=90,cy=H/2;g.clearRect(0,0,W,H);g.strokeStyle=col('--blue');g.lineWidth=1.5;fr.forEach(([x0,t0])=>{g.beginPath();g.arc(x0,cy,c*(t-t0),0,7);g.stroke()});
+   g.fillStyle=col('--red');g.beginPath();g.arc(sxp,cy,8,0,7);g.fill();g.fillStyle=col('--ink');g.font=FONT;g.fillText('앞 관찰자',W-80,cy-12);g.fillText('뒤 관찰자',10,cy-12);g.fillRect(W-30,cy-4,8,8);g.fillRect(20,cy-4,8,8);
+   const u=val('dv');setR(`f′ = f · v/(v ∓ v_s)<br>앞쪽: <b>${u<1?(1/(1-u)).toFixed(2)+' f':'충격파(마하 원뿔)'}</b><br>뒤쪽: <b>${(1/(1+u)).toFixed(2)} f</b><br><span class="note">음원이 소리보다 빠르면 파면이 겹쳐 충격파가 생깁니다.</span>`)};
+  anim(dt=>{const W=K.f.clientWidth,u=val('dv');t+=dt;sxp+=u*90*dt;if(sxp>W*.8||sxp<W*.1){sxp=W*.15;fr=[];}if(t-last>.25){fr.push([sxp,t]);last=t}fr=fr.filter(([x,t0])=>t-t0<6);draw()});
+  ctl.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{ctl.querySelector('#'+r.id+'v').textContent=r.value+r.dataset.u;fr=[];sxp=0});
+ }
+ if(kind==='slit'){
+  ctl.innerHTML=sel('보기','sm2',[['d','이중 슬릿'],['s','단일 슬릿']])+rng('파장 λ','sl',400,700,10,550,' nm')+rng('슬릿 간격 d','sd',.1,1,.05,.3,' mm')+rng('슬릿 폭 a','sa2',.02,.2,.01,.06,' mm')+rng('스크린 거리 L','sL',.5,3,.1,1.5,' m')+`<div class="read" id="rd"></div>`;
+  const rgb=l=>{let r=0,g=0,b=0;if(l<440){r=-(l-440)/40;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=-(l-645)/65}else r=1;return[r*255|0,g*255|0,b*255|0]};
+  draw=()=>{const rr=K.fit(),g=K.g,W=rr.width,H=rr.height,l=val('sl')*1e-9,d=val('sd')*1e-3,a=val('sa2')*1e-3,L=val('sL'),m=selv('sm2'),Y=.02,[cr,cg,cb]=rgb(val('sl'));g.clearRect(0,0,W,H);
+   const I=y=>{const be=Math.PI*a*y/(l*L),env=be?Math.pow(Math.sin(be)/be,2):1;return m==='d'?env*Math.pow(Math.cos(Math.PI*d*y/(l*L)),2):env};
+   for(let i=0;i<W;i++){const y=(i/W-.5)*2*Y,v=I(y);g.fillStyle=`rgba(${cr},${cg},${cb},${v})`;g.fillRect(i,10,1,H*.32)}g.fillStyle='rgba(0,0,0,0)';
+   const ox=0,oy=H-20,gh=H*.5;g.strokeStyle=col('--ink');g.lineWidth=2;g.beginPath();for(let i=0;i<W;i++){const y=(i/W-.5)*2*Y,yy=oy-I(y)*gh;i?g.lineTo(i,yy):g.moveTo(i,yy)}g.stroke();g.strokeStyle=col('--line');g.beginPath();g.moveTo(0,oy);g.lineTo(W,oy);g.stroke();g.font=FONT;g.fillStyle=col('--mute');g.fillText('−2 cm',4,oy+14);g.fillText('0',W/2-3,oy+14);g.fillText('+2 cm',W-40,oy+14);
+   setR(m==='d'?`밝은 무늬 간격 Δy = λL/d = <b>${(l*L/d*1000).toFixed(2)} mm</b><br>밝은 무늬 조건: d sinθ = mλ<br><span class="note">바깥 포락선은 슬릿 폭 a에 의한 회절 무늬입니다.</span>`:`중앙 밝은 무늬 폭 = 2λL/a = <b>${(2*l*L/a*1000).toFixed(2)} mm</b><br>어두운 무늬 조건: a sinθ = mλ (m ≠ 0)`)};
+  bind();bindSel();draw();
+ }
+ if(kind==='photo'){
+  ctl.innerHTML=rng('빛의 파장 λ','pl',200,700,5,400,' nm')+rng('빛의 세기','pi',0,10,1,5,'')+sel('금속','pm',[['2.3','나트륨 (W = 2.3 eV)'],['2.9','칼슘 (W = 2.9 eV)'],['4.3','아연 (W = 4.3 eV)']])+`<div class="read" id="rd"></div>`;let es=[];
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,l=val('pl'),Wf=+selv('pm'),E=1240/l,K2=E-Wf,cut=1240/Wf;g.clearRect(0,0,W,H);
+   g.fillStyle=col('--mute');g.fillRect(30,H*.15,14,H*.4);g.fillStyle=col('--ink');g.font=FONT;g.fillText('금속판',20,H*.15-6);
+   es.forEach(e=>{g.fillStyle=col('--blue');g.beginPath();g.arc(e.x,e.y,4,0,7);g.fill()});
+   const ox=W*.45,oy=H-24,gw=W*.5,gh=H*.6,fmax=1.5e15,sx=f=>ox+f/fmax*gw,sy=k=>oy-k/4*gh;axes(g,ox,oy,gw,gh,'f','E_k');
+   const f0=Wf*2.418e14;g.strokeStyle=col('--red');g.lineWidth=2.5;g.beginPath();g.moveTo(sx(f0),oy);g.lineTo(sx(fmax),sy((fmax-f0)/2.418e14));g.stroke();g.fillStyle=col('--red');g.fillText('f₀',sx(f0)-4,oy+14);
+   const f=3e8/(l*1e-9);g.fillStyle=col('--blue');g.beginPath();g.arc(sx(f),K2>0?sy(K2):oy,6,0,7);g.fill();
+   setR(`광자 에너지 hf = <b>${E.toFixed(2)} eV</b><br>${K2>0?`최대 운동 에너지 = hf − W = <b>${K2.toFixed(2)} eV</b><br>정지 전압 = ${K2.toFixed(2)} V`:'<b style="color:var(--red)">광전자 방출 없음</b> (세기를 올려도 마찬가지)'}<br>한계 파장 = ${cut.toFixed(0)} nm`)};
+  anim(dt=>{const W=K.f.clientWidth,H=K.f.clientHeight,l=val('pl'),K2=1240/l-+selv('pm');if(K2>0&&Math.random()<val('pi')*dt*3)es.push({x:46,y:H*.15+Math.random()*H*.4,v:40+Math.sqrt(K2)*80});es.forEach(e=>e.x+=e.v*dt);es=es.filter(e=>e.x<W*.42);draw()});
+  bind();ctl.querySelector('#pm').onchange=()=>{es=[]};
+ }
+ if(kind==='bohr'){
+  ctl.innerHTML=rng('처음 준위 n_i','bi',2,7,1,3,'')+rng('나중 준위 n_f','bf',1,6,1,2,'')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,ni=val('bi'),nf=Math.min(val('bf'),ni-1),E=n=>-13.6/(n*n),sy=e=>20+(e/-13.6)*(H-60)*0+((-e)/13.6)*(H-60)*0;g.clearRect(0,0,W,H);
+   const Y=e=>30+Math.pow(-e/13.6,.3)*(H-70);
+   for(let n=1;n<=7;n++){const y=Y(E(n));g.strokeStyle=col('--ink');g.lineWidth=n===ni||n===nf?2.5:1;g.beginPath();g.moveTo(60,y);g.lineTo(W*.55,y);g.stroke();g.fillStyle=col('--mute');g.font=FONT;g.fillText(`n=${n}  ${E(n).toFixed(2)} eV`,W*.56,y+4)}
+   const dE=E(ni)-E(nf),lam=1240/dE;arrow(g,W*.3,Y(E(ni)),W*.3,Y(E(nf)),col('--red'),3);
+   const sx0=20,sw=W-40,sy0=H-26;for(let i=0;i<sw;i++){}g.fillStyle='#111';g.fillRect(sx0,sy0,sw,16);const lx=x=>sx0+(x-90)/(2000-90)*sw;
+   [[1,'#9b59b6'],[2,'#e5482d'],[3,'#c98a1b']].forEach(([n0])=>{for(let n=n0+1;n<=7;n++){const L=1240/(E(n)-E(n0));if(L<2000){g.fillStyle=L>=380&&L<=750?'#fff':'#666';g.fillRect(lx(L),sy0,2,16)}}});g.fillStyle=col('--red');g.fillRect(lx(lam)-1,sy0-6,4,22);
+   const series=nf===1?'라이먼 계열 (자외선)':nf===2?'발머 계열 (가시광선 포함)':nf===3?'파셴 계열 (적외선)':'적외선 계열';
+   setR(`E_n = −13.6/n² eV<br>방출 광자 에너지 = <b>${dE.toFixed(2)} eV</b><br>파장 λ = <b>${lam.toFixed(0)} nm</b><br>${series}<br><span class="note">아래 띠: 수소 선스펙트럼(흰 선 = 가시광선 영역)</span>`)};
+  bind();draw();
+ }
+ if(kind==='decay'){
+  ctl.innerHTML=rng('반감기','dh',1,10,1,4,' s')+`<div class="row"><button class="btn pri" id="go">붕괴 시작</button></div><div class="read" id="rd"></div>`;let at=[],t=0,hist=[];
+  const reset=()=>{at=new Array(400).fill(1);t=0;hist=[[0,400]]};reset();
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,gs=Math.min(W*.45,H-20)/20,T=val('dh');g.clearRect(0,0,W,H);at.forEach((a,i)=>{g.fillStyle=a?col('--blue'):col('--line');g.fillRect(10+(i%20)*gs,10+Math.floor(i/20)*gs,gs-2,gs-2)});
+   const ox=W*.5+10,oy=H-24,gw=W*.47,gh=H-50,tm=T*5;axes(g,ox,oy,gw,gh,'t','N');g.strokeStyle=col('--mute');g.setLineDash([4,4]);g.beginPath();for(let i=0;i<=100;i++){const tt=tm*i/100,y=oy-400*Math.pow(.5,tt/T)/400*gh;i?g.lineTo(ox+tt/tm*gw,y):g.moveTo(ox,y)}g.stroke();g.setLineDash([]);
+   g.strokeStyle=col('--red');g.lineWidth=2;g.beginPath();hist.forEach(([tt,n],i)=>{const X=ox+tt/tm*gw,Y=oy-n/400*gh;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();
+   const n=at.reduce((a,b)=>a+b,0);setR(`남은 원자 N = <b>${n}</b> / 400<br>경과 시간 = ${t.toFixed(1)} s = ${(t/T).toFixed(2)} 반감기<br>이론값 N₀(1/2)^(t/T) = ${(400*Math.pow(.5,t/T)).toFixed(0)}<br><span class="note">어느 원자가 붕괴할지는 예측할 수 없지만, 많은 원자의 집단은 지수 함수를 따릅니다.</span>`)};
+  ctl.querySelector('#go').onclick=()=>{reset();anim(dt=>{const T=val('dh'),p=1-Math.pow(.5,dt/T);at=at.map(a=>a&&Math.random()>p?1:0);t+=dt;hist.push([t,at.reduce((a,b)=>a+b,0)]);draw();return t<T*5})};
+  bind();draw();
+ }
+
+ if(kind==='tape'){
+  ctl.innerHTML=`<label for="tf">타이머 주파수</label><select id="tf"><option value="60">60 Hz (6타점 = 0.1 s)</option><option value="50">50 Hz (5타점 = 0.1 s)</option></select>`+rng('처음 속도 v₀','tv',0,1,.05,.2,' m/s')+rng('가속도 a','ta2',-1,2,.1,1.2,' m/s²')+`<div class="read" id="rd"></div>`;
+  draw=()=>{const r=K.fit(),g=K.g,W=r.width,H=r.height,f=+ctl.querySelector('#tf').value,v0=val('tv'),a=val('ta2'),n=f/10,T=.1;g.clearRect(0,0,W,H);
+   const pts=[];for(let k=0;k<=n*5;k++){const tt=k/f;let s=v0*tt+.5*a*tt*tt;if(a<0&&tt>-v0/a)s=v0*v0/(-2*a);pts.push(s)}
+   const len=pts[pts.length-1]||1e-6,sc=(W-40)/Math.max(len,0.05);
+   g.fillStyle='#fbf7ea';g.fillRect(10,24,W-20,46);g.strokeStyle='#d8cfb6';g.strokeRect(10,24,W-20,46);
+   pts.forEach((s,k)=>{g.fillStyle=k%n===0?col('--blue'):'#e5482d';g.beginPath();g.arc(20+s*sc,47,k%n===0?4.5:3,0,7);g.fill();if(k%n===0&&k){g.strokeStyle=col('--blue');g.setLineDash([3,3]);g.beginPath();g.moveTo(20+s*sc,20);g.lineTo(20+s*sc,74);g.stroke();g.setLineDash([])}});
+   const seg=[];for(let k=0;k<5;k++)seg.push(pts[(k+1)*n]-pts[k*n]);
+   const top=100,bh=H-top-30,mx=Math.max(...seg,1e-6),bw=(W-60)/5;
+   g.font='12px "IBM Plex Sans KR",sans-serif';
+   seg.forEach((s,k)=>{const h=s/mx*bh;g.fillStyle='#fbf7ea';g.fillRect(40+k*bw+6,top+bh-h,bw-12,h);g.strokeStyle='#d8cfb6';g.strokeRect(40+k*bw+6,top+bh-h,bw-12,h);g.fillStyle=col('--mute');g.fillText(((k+.5)*T).toFixed(2)+'s',40+k*bw+bw/2-14,H-10)});
+   g.fillStyle=col('--mute');g.fillText('구간 테이프를 세운 막대 = v–t 그래프',40,top-8);
+   ctl.querySelector('#rd').innerHTML=`<table><thead><tr><th>구간</th><th>길이</th><th>v̄</th></tr></thead><tbody>${seg.map((s,k)=>`<tr><td>${k+1}</td><td class="r">${(s*100).toFixed(2)} cm</td><td class="r">${(s/T).toFixed(3)} m/s</td></tr>`).join('')}</tbody></table>구간 길이 차 ≈ ${((seg[1]-seg[0])*100).toFixed(2)} cm<br>aT² = ${(a*T*T*100).toFixed(2)} cm`};
+  ctl.querySelector('#tf').onchange=()=>draw();bind();draw();
+ }
+}
+
+
+/* ---------- 문제 세트 ---------- */
+function pset(id){
+ const P=PS[id];if(!P){home();return}
+ const [uid,rest]=id.split('-'),u=UNITS.find(z=>z.id===uid),fin=rest==='final',sec=fin?null:u.secs[+rest.slice(1)-1];
+ const tops=fin?[]:ALL.filter(a=>a.u===u&&a.sec===sec.t&&a.ready);
+ S.quiz[id]=S.quiz[id]||{};const mine=S.quiz[id];
+ app.innerHTML=`<section class="view"><div class="wrap" style="max-width:900px">
+ <div class="crumb">${u.no}. ${u.name}${fin?'':' › '+sec.t}</div>
+ <h1>${fin?'단원 종합 문제':sec.t+' 문제 세트'}</h1>
+ <p class="note">이 소단원의 내용을 확인하는 문제입니다. 객관식은 고르면 바로 채점되고, 계산·서술형은 직접 푼 뒤 풀이를 펼쳐 확인하세요.</p>
+ ${tops.length?`<p class="note">관련 주제: ${tops.map(a=>`<a href="#${a.id}">${a.n}. ${a.t}</a>`).join(' · ')}</p>`:''}
+ ${P.map((g,gi)=>`<div class="blk"><h3>${g.name} <small>${g.items.length}문항</small></h3>${g.items.map((z,k)=>`<div class="q" data-g="${gi}" data-k="${k}"><div><b>${k+1}.</b> ${z.q}</div>
+  ${z.o?`<div class="opts">${z.o.map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④⑤'[j]} ${o}</button>`).join('')}</div><div class="why" hidden></div>`:
+  `<button class="btn" data-show style="margin-top:8px">정답·풀이 보기</button><div class="why" hidden><b>정답</b> ${z.a}<br>${z.s||''}</div>`}</div>`).join('')}</div>`).join('')}
+ <div class="row"><span class="note" id="score"></span></div>
+ <div class="pager"><a class="btn" style="text-decoration:none;color:var(--ink)" href="#units">전체 주제로</a></div></div></section>`;
+ math(app);
+ const score=()=>{let t=0,o=0;P.forEach((g,gi)=>g.items.forEach((z,k)=>{if(z.o){t++;if(mine[gi+'-'+k]===z.a)o++}}));app.querySelector('#score').textContent=t?`객관식 ${t}문항 중 ${o}문항 정답 (답한 문항 ${Object.keys(mine).length}개)`:''};
+ app.querySelectorAll('.q').forEach(el=>{const gi=+el.dataset.g,k=+el.dataset.k,z=P[gi].items[k],w=el.querySelector('.why');
+  if(z.o){const show=j=>{el.querySelectorAll('.opt').forEach((b,m)=>{b.classList.toggle('right',m===z.a);b.classList.toggle('wrong',m===j&&j!==z.a)});w.hidden=false;w.innerHTML=(j===z.a?'<b style="color:var(--ok)">정답</b> ':'<b style="color:var(--bad)">오답</b> ')+(z.s||'');math(w)};
+   if(mine[gi+'-'+k]!=null)show(mine[gi+'-'+k]);
+   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{mine[gi+'-'+k]=+b.dataset.j;save();show(+b.dataset.j);score()})}
+  else el.querySelector('[data-show]').onclick=e=>{w.hidden=!w.hidden;e.target.textContent=w.hidden?'정답·풀이 보기':'풀이 접기'}});
+ score();
+}
+
+/* ---------- 실험실 ---------- */
+function lab(k){
+ k=SIMS[k]?k:'vector';
+ app.innerHTML=`<section class="view"><div class="wrap"><h1>실험실</h1><p class="note">주제 페이지의 시뮬레이션 24종을 한곳에 모았습니다. 아래 목록에서 골라 보세요.</p>
+ <div class="blk"><h3>${SIMS[k].name}</h3><p class="note">${SIMS[k].hint}</p><div id="simhost"></div><div class="labs">${Object.entries(SIMS).map(([s,v])=>`<a href="#lab-${s}" class="${s===k?'on':''}"><b>${v.name}</b><small>${(()=>{const l=Object.keys(T).filter(t=>T[t].sim===s).map(t=>ALL.find(a=>a.id===t)).filter(Boolean);return l.length?'연결 주제: '+l.map(a=>a.u.no+'-'+a.n).join(', '):'연결 주제 준비 중'})()}</small></a>`).join('')}
+ </div>
+ </div></div></section>`;
+ mountSim(k,app.querySelector('#simhost'));
+}
+
+/* ---------- 나의 기록 ---------- */
+function records(){
+ const rows=READY.map(x=>{const q=S.quiz[x.id]||{},c=T[x.id].quiz,ans=Object.keys(q).length,ok=Object.entries(q).filter(([k,j])=>c[k]&&c[k].a===j).length;return{x,ans,ok,tot:c.length,es:(S.essay[x.id]||'').length}});
+ const tq=rows.reduce((a,r)=>a+r.tot,0),ta=rows.reduce((a,r)=>a+r.ok,0);
+ app.innerHTML=`<section class="view"><div class="wrap"><h1>나의 기록</h1><p class="note">이 브라우저에만 저장됩니다. 다른 기기와 공유되지 않습니다.</p>
+ <div class="stats" style="margin:12px 0 18px"><div><b>${rows.filter(r=>S.done[r.x.id]).length}/${rows.length}</b>완료 주제</div><div><b>${ta}/${tq}</b>개념 확인 정답</div><div><b>${rows.filter(r=>r.es).length}</b>서술형 작성</div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>주제</th><th>완료</th><th>개념 확인</th><th>서술형</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td><a href="#${r.x.id}">${r.x.n}. ${r.x.t}</a></td><td>${S.done[r.x.id]?'✓':''}</td><td>${r.ans?`${r.ok}/${r.tot}`:'—'}</td><td>${r.es?r.es+'자':'—'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="row" style="margin-top:18px"><button class="btn" id="wipe">기록 모두 지우기</button><span class="note" id="wm"></span></div></div></section>`;
+ const b=app.querySelector('#wipe');let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='한 번 더 누르면 삭제';app.querySelector('#wm').textContent='되돌릴 수 없습니다.';return}S={done:{},quiz:{},essay:{}};save();records()};
+}
+
+/* ---------- 이용 안내 ---------- */
+function guide(){
+ app.innerHTML=`<section class="view"><div class="wrap" style="max-width:800px"><h1>이용 안내</h1>
+ <p>회원 가입이나 설치 없이 바로 공부할 수 있습니다. 처음이라면 아래 순서를 따라 해 보세요.</p>
+ <div class="blk"><h3>1. 어디서 시작할까요</h3><ul>
+  <li><b>처음부터</b>: 처음 화면의 ‘처음부터 시작하기’를 누르면 Ⅰ단원 1번 주제가 열립니다. 각 주제 맨 아래 ‘다음 주제’ 버튼으로 차례대로 넘어갑니다.</li>
+  <li><b>필요한 것만</b>: 처음 화면 검색창에 낱말(예: 마찰력, 저항, 렌즈)을 넣으면 관련 주제가 바로 나옵니다.</li>
+  <li><b>이어서</b>: 한 번 공부한 뒤에는 처음 화면 버튼이 ‘이어서 하기’로 바뀌어, 아직 완료하지 않은 다음 주제로 안내합니다.</li></ul></div>
+ <div class="blk"><h3>2. 주제 하나를 공부하는 순서</h3><table class="stack"><thead><tr><th>순서</th><th>칸</th><th>이렇게 하세요</th></tr></thead><tbody>
+  <tr><td>①</td><td>핵심 개념</td><td>설명과 수식을 읽고, 수식이 무엇을 뜻하는지 말로 설명해 봅니다. 빨간 띠의 ‘흔한 오개념’을 꼭 확인하세요.</td></tr>
+  <tr><td>②</td><td>시뮬레이션</td><td>값을 바꾸기 전에 결과를 먼저 예측하고, 실행해서 맞았는지 확인합니다.</td></tr>
+  <tr><td>③</td><td>예제</td><td>‘풀이 한 단계 더 보기’를 누르기 전에 다음 단계를 스스로 떠올려 봅니다.</td></tr>
+  <tr><td>④</td><td>개념 확인</td><td>보기를 고르면 바로 채점되고 해설이 나옵니다. 틀렸다면 핵심 개념으로 돌아가세요.</td></tr>
+  <tr><td>⑤</td><td>서술형</td><td>답을 직접 쓴 뒤 ‘채점 기준 보기’로 스스로 점검합니다. 원하면 ‘AI 검토 요청문 복사’를 눌러 Claude 같은 AI 대화창에 붙여 넣고 피드백을 받습니다. 요청문은 AI가 답을 대신 써 주지 않고 질문으로 이끌도록 되어 있습니다.</td></tr>
+  <tr><td>⑥</td><td>완료 표시</td><td>다 공부했으면 ‘학습 완료로 표시’에 체크합니다. 진도가 단원 막대에 반영됩니다.</td></tr></tbody></table></div>
+ <div class="blk"><h3>3. 문제 세트로 마무리하기</h3><p>소단원의 주제를 모두 공부했다면 ‘학습하기’에서 소단원 이름 옆 <b>문제 세트</b>를 엽니다. 기본 문제로 개념을 확인하고, 고급 문제로 여러 개념을 엮어 봅니다. 단원을 끝내면 <b>단원 종합 문제</b>에 도전하세요. 계산·서술형 문제는 직접 푼 뒤 ‘정답·풀이 보기’로 확인합니다.</p></div>
+ <div class="blk"><h3>4. 실험실</h3><p>시뮬레이션 24종을 한곳에 모았습니다. 오른쪽 조절 막대로 값을 바꾸고, 실행 버튼이 있는 실험은 눌러서 움직임을 봅니다. 조절 막대 위 숫자가 현재 값이고, 아래 파란 상자에 계산 결과가 나옵니다.</p></div>
+ <div class="blk"><h3>5. 나의 기록</h3><p>완료한 주제, 개념 확인 정답 수, 작성한 서술형이 <b>지금 쓰는 브라우저에 자동 저장</b>됩니다. 다른 기기나 다른 브라우저에서는 보이지 않고, 브라우저 기록을 지우면 함께 사라집니다. 서술형 답안은 중요하면 따로 복사해 두세요.</p></div>
+ <div class="blk"><h3>추천 학습 흐름</h3><p class="note">Ⅰ 힘과 운동 → Ⅱ 에너지와 열 → Ⅲ 전자기 → Ⅳ 빛과 파동 → Ⅴ 현대 물리. 특히 Ⅰ단원의 벡터·등가속도 운동·뉴턴 법칙은 뒤 단원 전체의 바탕이 됩니다.</p></div>
+ <div class="row"><a class="btn pri" href="#${nextTopic().id}" style="text-decoration:none">공부 시작하기</a></div></div></section>`;
+}
+
+/* ---------- 라우터 ---------- */
+function route(){
+ stopSim();const h=(location.hash||'#home').slice(1);
+ const v=/^u\d/.test(h)||h.startsWith('units')?'units':h.startsWith('lab')?'lab':['records','guide'].includes(h)?h:'home';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(/^u\d-t\d\d$/.test(h))topic(h);else if(/^u\d-(s\d|final)$/.test(h))pset(h);else if(h.startsWith('units'))units(h.split('-')[1]);else if(h.startsWith('lab'))lab(h.split('-')[1]);else if(h==='records')records();else if(h==='guide')guide();else home(h==='search');
+ if(!h.startsWith('units-'))window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+if(document.readyState==='complete')route();else addEventListener('load',route);
+}
+</script>
+</body>
+</html>
